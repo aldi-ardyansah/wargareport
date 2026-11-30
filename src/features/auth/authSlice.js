@@ -4,28 +4,48 @@ const adminAccount = {
   id: 1,
   name: "Administrator",
   email: "admin@mail.com",
-  phone: "",
-  nik: "",
-  password: "Admin123!",
+  phone: "+62 852-2074-5756",
+  nik: "3275110208980002",
+  password: "QWRtaW4xMjMh",
   role: "admin"
 };
 
+function encodePassword(password) {
+  return btoa(unescape(encodeURIComponent(password)));
+}
+
 function getInitialUsers() {
   const savedUsers = localStorage.getItem("users");
+  const passwordEncoding = localStorage.getItem("passwordEncoding");
 
   if (savedUsers) {
-    const users = JSON.parse(savedUsers);
-    const adminExists = users.some((user) => user.email === adminAccount.email);
+    let users = JSON.parse(savedUsers);
+
+    if (passwordEncoding !== "base64") {
+      users = users.map((user) => ({
+        ...user,
+        password: encodePassword(user.password)
+      }));
+
+      localStorage.setItem("passwordEncoding", "base64");
+    }
+
+    const adminExists = users.some(
+      (user) => user.email === adminAccount.email
+    );
 
     if (!adminExists) {
       users.push(adminAccount);
-      localStorage.setItem("users", JSON.stringify(users));
     }
+
+    localStorage.setItem("users", JSON.stringify(users));
 
     return users;
   }
 
   localStorage.setItem("users", JSON.stringify([adminAccount]));
+  localStorage.setItem("passwordEncoding", "base64");
+
   return [adminAccount];
 }
 
@@ -82,7 +102,7 @@ export function register(userData) {
       email: userData.email,
       phone: userData.phone,
       nik: userData.nik,
-      password: userData.password,
+      password: encodePassword(userData.password),
       role: "user"
     };
 
@@ -99,10 +119,12 @@ export function login(email, password) {
   return (dispatch, getState) => {
     const { users } = getState().auth;
 
+    const encodedPassword = encodePassword(password);
+
     const user = users.find(
       (account) =>
         account.email.toLowerCase() === email.toLowerCase() &&
-        account.password === password
+        account.password === encodedPassword
     );
 
     if (!user) {
@@ -180,7 +202,7 @@ export function changePassword(currentPassword, newPassword) {
 
     const user = users.find((user) => user.id === currentUser.id);
 
-    if (!user || user.password !== currentPassword) {
+    if (!user || user.password !== encodePassword(currentPassword)) {
       return { success: false, message: "Current password is incorrect." };
     }
 
@@ -190,7 +212,7 @@ export function changePassword(currentPassword, newPassword) {
 
     const updatedUsers = users.map((user) =>
       user.id === currentUser.id
-        ? { ...user, password: newPassword }
+        ? { ...user, password: encodePassword(newPassword) }
         : user
     );
 
