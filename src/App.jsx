@@ -24,6 +24,7 @@ import Security from "./pages/user/Security";
 import EscalationDesk from "./pages/admin/EscalationDesk";
 import SlaBenchmark from "./pages/admin/SlaBenchmark";
 import Categories from "./pages/admin/Categories";
+import Agencies from "./pages/admin/Agencies";
 
 function App() {
   return (
@@ -54,6 +55,7 @@ function App() {
           <Route path="/admin/escalation-desk" element={<EscalationDesk />} />
           <Route path="/admin/sla-benchmark" element={<SlaBenchmark />} />
           <Route path="/admin/categories" element={<Categories />} />
+          <Route path="/admin/agencies" element={<Agencies />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/not-found" replace />} />
