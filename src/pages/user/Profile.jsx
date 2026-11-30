@@ -13,7 +13,8 @@ function Profile() {
     name: currentUser?.name || "",
     email: currentUser?.email || "",
     phone: currentUser?.phone || "",
-    nik: currentUser?.nik || ""
+    nik: currentUser?.nik || "",
+    profileImage: currentUser?.profileImage || ""
   }));
 
   const [message, setMessage] = useState("");
@@ -25,6 +26,43 @@ function Profile() {
       ...prev,
       [id.replace("profile-", "")]: value
     }));
+  }
+
+  function handlePhotoChange(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      setMessage("Please select a JPG, PNG, or WebP image.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 1024 * 1024) {
+      setMessage("Image size must not exceed 1 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setFormData((prev) => ({
+        ...prev,
+        profileImage: reader.result
+      }));
+
+      setMessage("Photo preview updated. Save your changes to apply it.");
+    };
+
+    reader.onerror = () => {
+      setMessage("Failed to read the selected image.");
+    };
+
+    reader.readAsDataURL(file);
   }
 
   function handleSubmit(e) {
@@ -57,12 +95,28 @@ function Profile() {
                 <span className="text-xs text-(--font-color-gray-light)">Used to pre-fill future complaint forms and verify status inquiries.</span>
               </div>
               <div className="mb-5 flex items-center gap-4">
-                <div className="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-(--border-color-green-light) bg-(--bg-color-green-light) text-2xl font-medium text-(--font-color-green)">AA</div>
+                <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-(--border-color-green-light) bg-(--bg-color-green-light) text-2xl font-medium text-(--font-color-green)">
+                  {formData.profileImage ? (
+                    <img
+                      src={formData.profileImage}
+                      alt="Profile"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    "AA"
+                  )}
+                </div>
                 <div className="flex min-w-0 flex-col items-start gap-1">
                   <span className="text-xs font-semibold text-(--font-color-black)">Profile photo</span>
-                  <span className="text-xs text-(--font-color-gray-light)">JPG, PNG, or WebP. Square images work best.</span>
-                  <label htmlFor="profile-photo-upload" className="mt-1 cursor-pointer rounded-full border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-1.5 text-xs font-medium text-(--font-color-black)">Upload photo</label>
-                  <input type="file" id="profile-photo-upload" className="hidden" accept="image/jpeg,image/png,image/webp" />
+                  <span className="text-xs text-(--font-color-gray-light)">JPG, PNG, or WebP. Maximum 1 MB. Square images work best.</span>
+                  <label htmlFor="profile-photo-upload" className="mt-1 cursor-pointer rounded-full border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-1.5 text-xs font-medium text-(--font-color-black)">Upload / Edit photo</label>
+                  <input
+                    type="file"
+                    id="profile-photo-upload"
+                    className="hidden"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handlePhotoChange}
+                  />
                 </div>
               </div>
               <div className="mb-4 border-t border-(--border-color-gray-light)"></div>

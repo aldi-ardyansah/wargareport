@@ -7,6 +7,7 @@ const adminAccount = {
   phone: "+62 852-2074-5756",
   nik: "3275110208980002",
   password: "QWRtaW4xMjMh",
+  profileImage: "",
   role: "admin"
 };
 
@@ -103,6 +104,7 @@ export function register(userData) {
       phone: userData.phone,
       nik: userData.nik,
       password: encodePassword(userData.password),
+      profileImage: "",
       role: "user"
     };
 
@@ -173,7 +175,8 @@ export function updateProfile(profileData) {
       name: profileData.name,
       email: profileData.email,
       phone: profileData.phone,
-      nik: profileData.nik
+      nik: profileData.nik,
+      profileImage: profileData.profileImage ?? currentUser.profileImage ?? ""
     };
 
     const updatedUsers = users.map((user) =>
