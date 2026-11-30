@@ -18,9 +18,8 @@ export default function Receipt() {
 
     try {
       await navigator.clipboard.writeText(submittedReport.reference);
-      alert("Report reference copied.");
     } catch {
-      alert("Unable to copy report reference.");
+      console.log("Unable to copy report reference.");
     }
   };
 

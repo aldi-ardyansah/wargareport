@@ -4,6 +4,7 @@ const STORAGE_KEY = "reports";
 const DRAFT_KEY = "reportDraft";
 const LAST_SUBMITTED_KEY = "lastSubmittedReportId";
 const MAX_FILE_SIZE = 1 * 1024 * 1024;
+const MAX_FILES = 3;
 
 const initialDraft = {
   category: null,
@@ -85,27 +86,27 @@ export const submitReport = createAsyncThunk(
       const { draft, reports } = getState().report;
 
       if (!userId) {
-        return rejectWithValue("User tidak ditemukan. Silakan login kembali.");
+        return rejectWithValue("User not found. Please log in again.");
       }
 
       if (!draft.category) {
-        return rejectWithValue("Silakan pilih kategori laporan.");
+        return rejectWithValue("Please select a report category.");
       }
 
       if (!draft.location.address.trim()) {
-        return rejectWithValue("Silakan lengkapi lokasi laporan.");
+        return rejectWithValue("Please complete the report location.");
       }
 
       if (!draft.review.title.trim()) {
-        return rejectWithValue("Judul laporan wajib diisi.");
+        return rejectWithValue("Report title is required.");
       }
 
       if (draft.review.description.trim().length < 15) {
-        return rejectWithValue("Deskripsi laporan minimal 15 karakter.");
+        return rejectWithValue("Report description must be at least 15 characters.");
       }
 
       if (!draft.review.declaration) {
-        return rejectWithValue("Silakan setujui deklarasi laporan.");
+        return rejectWithValue("Please agree to the report declaration.");
       }
 
       const now = new Date();
@@ -136,13 +137,13 @@ export const submitReport = createAsyncThunk(
 
       if (!saveToStorage(STORAGE_KEY, updatedReports)) {
         return rejectWithValue(
-          "Gagal menyimpan laporan. Kapasitas localStorage tidak mencukupi."
+          "Failed to save the report. Local storage capacity is insufficient."
         );
       }
 
       return report;
     } catch {
-      return rejectWithValue("Terjadi kesalahan saat mengirim laporan.");
+      return rejectWithValue("An error occurred while submitting the report.");
     }
   }
 );
@@ -176,12 +177,12 @@ const reportSlice = createSlice({
       const file = action.payload;
 
       if (!file || !file.name || !file.data) {
-        state.error = "File bukti tidak valid.";
+        state.error = "Invalid evidence file.";
         return;
       }
 
       if (file.size > MAX_FILE_SIZE) {
-        state.error = "Ukuran file maksimal 1 MB.";
+        state.error = "Maximum file size is 1 MB.";
         return;
       }
 
@@ -190,7 +191,12 @@ const reportSlice = createSlice({
       );
 
       if (exists) {
-        state.error = "File tersebut sudah ditambahkan.";
+        state.error = "This file has already been added.";
+        return;
+      }
+
+      if (state.draft.evidence.length >= MAX_FILES) {
+        state.error = "You can upload a maximum of 3 evidence files.";
         return;
       }
 
@@ -201,7 +207,7 @@ const reportSlice = createSlice({
       };
 
       if (!saveToStorage(DRAFT_KEY, updatedDraft)) {
-        state.error = "Penyimpanan penuh. Hapus beberapa bukti terlebih dahulu.";
+        state.error = "Storage is full. Please remove some evidence files first.";
         return;
       }
 
@@ -264,7 +270,7 @@ const reportSlice = createSlice({
       })
       .addCase(submitReport.rejected, (state, action) => {
         state.submitting = false;
-        state.error = action.payload || "Gagal mengirim laporan.";
+        state.error = action.payload || "Failed to submit the report.";
       });
   }
 });

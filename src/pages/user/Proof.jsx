@@ -10,13 +10,20 @@ export default function Proof() {
   const reportError = useSelector((state) => state.report.error);
 
   const MAX_FILE_SIZE = 1 * 1024 * 1024;
+  const MAX_FILES = 3;
 
   const formatFileSize = (size) => {
     return `${(size / (1024 * 1024)).toFixed(2)} MB`;
   };
 
   const handleFileUpload = (event) => {
-    const files = Array.from(event.target.files);
+    const files = Array.from(event.target.files || []);
+
+    if (evidence.length + files.length > MAX_FILES) {
+      alert(`You can upload a maximum of 3 files. You currently have ${evidence.length} file(s) attached.`);
+      event.target.value = "";
+      return;
+    }
 
     files.forEach((file) => {
       if (file.size > MAX_FILE_SIZE) {
@@ -103,10 +110,10 @@ export default function Proof() {
                 <img src="/icons/i-upload-green.svg" alt="Icon Upload" className="h-8 w-8" />
                 <span className="font-['Public_Sans'] mt-3 text-sm font-medium text-(--font-color-black)">Upload evidence files or use camera simulation</span>
                 <span className="font-['Public_Sans'] mt-1 text-xs text-(--font-color-gray-light)">Images, audio voice notes, inspection video clips (JPG, MP4, M4A)</span>
-                <span className="font-['Public_Sans'] mt-1 text-xs text-(--font-color-green)">Maximum file size: 1 MB per file</span>
-                <input id="capture-photo" type="file" accept="image/*" capture="environment" onChange={handleFileUpload} className="hidden" />
-                <input id="record-audio" type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
-                <input id="attach-video" type="file" accept="video/*" onChange={handleFileUpload} className="hidden" />
+                <span className="font-['Public_Sans'] mt-1 text-xs text-(--font-color-green)">Maximum 3 files · 1 MB per file</span>
+                <input id="capture-photo" type="file" accept="image/*" capture="environment" multiple onChange={handleFileUpload} className="hidden" />
+                <input id="record-audio" type="file" accept="audio/*" multiple onChange={handleFileUpload} className="hidden" />
+                <input id="attach-video" type="file" accept="video/*" multiple onChange={handleFileUpload} className="hidden" />
                 <div className="mt-2 flex flex-wrap justify-center gap-2 font-['Public_Sans']">
                   <label htmlFor="capture-photo" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) sm:px-4">
                     <img src="/icons/i-camera-black.svg" alt="Icon Camera" />Capture Photo
