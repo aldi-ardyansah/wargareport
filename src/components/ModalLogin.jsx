@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
-import { useAuth } from "../context/useAuth";
+import { useDispatch } from "react-redux";
+import { login } from "../features/auth/authSlice";
 
 function ModalLogin({ isOpen = false, onClose = () => { }, onSwitchToRegister = () => { } }) {
-  const { login } = useAuth();
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -16,7 +17,7 @@ function ModalLogin({ isOpen = false, onClose = () => { }, onSwitchToRegister = 
   function handleSubmit(e) {
     e.preventDefault();
 
-    const result = login(email, password);
+    const result = dispatch(login(email, password));
 
     if (!result.success) {
       setError(result.message);

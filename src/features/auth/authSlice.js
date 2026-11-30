@@ -1,6 +1,4 @@
-import { createContext, useCallback, useState } from "react";
-
-const AuthContext = createContext();
+import { createSlice } from "@reduxjs/toolkit";
 
 const adminAccount = {
   id: 1,
@@ -31,19 +29,45 @@ function getInitialUsers() {
   return [adminAccount];
 }
 
-export function AuthProvider({ children }) {
-  const [users, setUsers] = useState(getInitialUsers);
-  const [currentUser, setCurrentUser] = useState(() => {
-    const savedUser = localStorage.getItem("currentUser");
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
-  const [justLoggedOut, setJustLoggedOut] = useState(false);
+function getInitialCurrentUser() {
+  const savedUser = localStorage.getItem("currentUser");
+  return savedUser ? JSON.parse(savedUser) : null;
+}
 
-  const resetJustLoggedOut = useCallback(() => {
-    setJustLoggedOut(false);
-  }, []);
+const authSlice = createSlice({
+  name: "auth",
+  initialState: {
+    users: getInitialUsers(),
+    currentUser: getInitialCurrentUser(),
+    justLoggedOut: false
+  },
+  reducers: {
+    setUsers(state, action) {
+      state.users = action.payload;
+    },
+    setCurrentUser(state, action) {
+      state.currentUser = action.payload;
+    },
+    setJustLoggedOut(state, action) {
+      state.justLoggedOut = action.payload;
+    },
+    resetJustLoggedOut(state) {
+      state.justLoggedOut = false;
+    }
+  }
+});
 
-  function register(userData) {
+export const {
+  setUsers,
+  setCurrentUser,
+  setJustLoggedOut,
+  resetJustLoggedOut
+} = authSlice.actions;
+
+export function register(userData) {
+  return (dispatch, getState) => {
+    const { users } = getState().auth;
+
     const existingUser = users.find(
       (user) => user.email.toLowerCase() === userData.email.toLowerCase()
     );
@@ -64,13 +88,17 @@ export function AuthProvider({ children }) {
 
     const updatedUsers = [...users, newUser];
 
-    setUsers(updatedUsers);
+    dispatch(setUsers(updatedUsers));
     localStorage.setItem("users", JSON.stringify(updatedUsers));
 
     return { success: true, message: "Registration successful." };
-  }
+  };
+}
 
-  function login(email, password) {
+export function login(email, password) {
+  return (dispatch, getState) => {
+    const { users } = getState().auth;
+
     const user = users.find(
       (account) =>
         account.email.toLowerCase() === email.toLowerCase() &&
@@ -84,20 +112,26 @@ export function AuthProvider({ children }) {
     const safeUser = { ...user };
     delete safeUser.password;
 
-    setJustLoggedOut(false);
-    setCurrentUser(safeUser);
+    dispatch(setJustLoggedOut(false));
+    dispatch(setCurrentUser(safeUser));
     localStorage.setItem("currentUser", JSON.stringify(safeUser));
 
     return { success: true, user: safeUser };
-  }
+  };
+}
 
-  function logout() {
-    setJustLoggedOut(true);
-    setCurrentUser(null);
+export function logout() {
+  return (dispatch) => {
+    dispatch(setJustLoggedOut(true));
+    dispatch(setCurrentUser(null));
     localStorage.removeItem("currentUser");
-  }
+  };
+}
 
-  function updateProfile(profileData) {
+export function updateProfile(profileData) {
+  return (dispatch, getState) => {
+    const { users, currentUser } = getState().auth;
+
     if (!currentUser) {
       return { success: false, message: "User is not logged in." };
     }
@@ -126,16 +160,20 @@ export function AuthProvider({ children }) {
         : user
     );
 
-    setUsers(updatedUsers);
-    setCurrentUser(updatedUser);
+    dispatch(setUsers(updatedUsers));
+    dispatch(setCurrentUser(updatedUser));
 
     localStorage.setItem("users", JSON.stringify(updatedUsers));
     localStorage.setItem("currentUser", JSON.stringify(updatedUser));
 
     return { success: true, message: "Profile updated successfully." };
-  }
+  };
+}
 
-  function changePassword(currentPassword, newPassword) {
+export function changePassword(currentPassword, newPassword) {
+  return (dispatch, getState) => {
+    const { users, currentUser } = getState().auth;
+
     if (!currentUser) {
       return { success: false, message: "User is not logged in." };
     }
@@ -156,29 +194,11 @@ export function AuthProvider({ children }) {
         : user
     );
 
-    setUsers(updatedUsers);
+    dispatch(setUsers(updatedUsers));
     localStorage.setItem("users", JSON.stringify(updatedUsers));
 
     return { success: true, message: "Password updated successfully." };
-  }
-
-  return (
-    <AuthContext.Provider
-      value={{
-        users,
-        currentUser,
-        justLoggedOut,
-        resetJustLoggedOut,
-        register,
-        login,
-        logout,
-        updateProfile,
-        changePassword
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  };
 }
 
-export default AuthContext;
+export default authSlice.reducer;

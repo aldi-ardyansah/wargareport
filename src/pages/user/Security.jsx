@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../../context/useAuth";
+import { useDispatch } from "react-redux";
+import { changePassword } from "../../features/auth/authSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 
 export default function Security() {
-  const { changePassword } = useAuth();
+  const dispatch = useDispatch();
 
   const [formData, setFormData] = useState({
     currentPassword: "",
@@ -65,7 +66,7 @@ export default function Security() {
       return;
     }
 
-    const result = changePassword(formData.currentPassword, formData.newPassword);
+    const result = dispatch(changePassword(formData.currentPassword, formData.newPassword));
 
     setMessage(result.message);
     setMessageType(result.success ? "success" : "error");

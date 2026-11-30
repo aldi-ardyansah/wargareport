@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { useAuth } from "../context/useAuth";
+import { useDispatch } from "react-redux";
+import { register } from "../features/auth/authSlice";
 
 function ModalRegister({ isOpen = false, onClose = () => { }, onSwitchToLogin = () => { } }) {
-  const { register } = useAuth();
+  const dispatch = useDispatch();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -17,13 +18,13 @@ function ModalRegister({ isOpen = false, onClose = () => { }, onSwitchToLogin = 
   function handleSubmit(e) {
     e.preventDefault();
 
-    const result = register({
+    const result = dispatch(register({
       name,
       email,
       phone,
       nik,
       password
-    });
+    }));
 
     if (!result.success) {
       setError(result.message);

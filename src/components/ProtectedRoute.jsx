@@ -1,8 +1,8 @@
 import { Navigate, Outlet, useLocation } from "react-router";
-import { useAuth } from "../context/useAuth";
+import { useSelector } from "react-redux";
 
 function ProtectedRoute({ allowedRole }) {
-  const { currentUser, justLoggedOut } = useAuth();
+  const { currentUser, justLoggedOut } = useSelector((state) => state.auth);
   const location = useLocation();
 
   if (!currentUser) {

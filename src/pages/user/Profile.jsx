@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../../context/useAuth";
+import { useDispatch, useSelector } from "react-redux";
+import { updateProfile } from "../../features/auth/authSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 
 function Profile() {
-  const { currentUser, updateProfile } = useAuth();
+  const { currentUser } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
 
   const [formData, setFormData] = useState(() => ({
     name: currentUser?.name || "",
@@ -28,7 +30,7 @@ function Profile() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const result = updateProfile(formData);
+    const result = dispatch(updateProfile(formData));
     setMessage(result.message);
   }
 

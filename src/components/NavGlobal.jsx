@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { useAuth } from "../context/useAuth";
+import { useDispatch, useSelector } from "react-redux";
+import { resetJustLoggedOut } from "../features/auth/authSlice";
 import ModalLogin from "./ModalLogin";
 import ModalRegister from "./ModalRegister";
 import NavUser from "./NavUser";
@@ -9,7 +10,8 @@ import NavAdmin from "./NavAdmin";
 function NavGlobal() {
   const [activeModal, setActiveModal] = useState(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { currentUser, justLoggedOut, resetJustLoggedOut } = useAuth();
+  const { currentUser, justLoggedOut } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -17,9 +19,9 @@ function NavGlobal() {
 
   useEffect(() => {
     if (justLoggedOut) {
-      resetJustLoggedOut();
+      dispatch(resetJustLoggedOut());
     }
-  }, [justLoggedOut, resetJustLoggedOut]);
+  }, [justLoggedOut, dispatch]);
 
   function handleCloseModal() {
     setActiveModal(null);
