@@ -1,8 +1,13 @@
 import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { updateLocation } from "../../features/report/reportSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 
 function Location() {
+  const dispatch = useDispatch();
+  const locationData = useSelector((state) => state.report.draft.location);
+
   const locations = [
     "Jl. Dago",
     "Institut Teknologi Bandung (ITB)",
@@ -10,6 +15,17 @@ function Location() {
     "Pasar Dago",
     "Jl. Ir. H. Juanda"
   ];
+
+  const handleLocationChange = (field, value) => {
+    dispatch(updateLocation({ [field]: value }));
+  };
+
+  const handleContinue = (event) => {
+    if (!locationData.address.trim()) {
+      event.preventDefault();
+      alert("Please enter the street address or landmark first.");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
@@ -55,20 +71,22 @@ function Location() {
             </div>
             <div className="flex flex-col gap-4 py-6">
               <label className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[1px] text-(--font-color-gray)">KELURAHAN / KECAMATAN & WILAYAH</label>
-              <select className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)">
-                <option className="font-['Public_Sans']">Coblong</option>
+              <select value={locationData.district} onChange={(event) => handleLocationChange("district", event.target.value)} className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+                <option value="Coblong" className="font-['Public_Sans']">Coblong</option>
               </select>
               <span className="font-['IBM_Plex_Mono'] mt-2 text-xs font-medium tracking-[1px] text-(--font-color-gray)">COMMON AREAS IN COBLONG · KOTA BANDUNG</span>
               <div className="flex flex-wrap gap-2">
                 {locations.map((location) => (
                   <label key={location} className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 font-['Public_Sans'] text-xs text-(--font-color-gray) transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light) has-checked:text-(--font-color-green)">
-                    <input className="hidden" type="radio" name="location-chip" value={location} />
+                    <input className="hidden" type="radio" name="location-chip" value={location} checked={locationData.place === location} onChange={() => {
+                      dispatch(updateLocation({ place: location, address: location }));
+                    }} />
                     {location}
                   </label>
                 ))}
               </div>
               <label className="font-['IBM_Plex_Mono'] mt-3 text-xs font-medium tracking-[1px] text-(--font-color-gray)">STREET ADDRESS, RT/RW, OR LANDMARK *</label>
-              <input className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)" type="text" defaultValue="Jl. Tamansari depan Kebun Binatang" />
+              <input className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)" type="text" value={locationData.address} onChange={(event) => handleLocationChange("address", event.target.value)} placeholder="Enter street address, RT/RW, or landmark" />
               <div className="flex flex-wrap items-center gap-3 rounded-lg bg-(--bg-color-gray) px-4 py-3">
                 <img src="/icons/i-map-pin.svg" alt="" />
                 <span className="font-['Public_Sans'] text-xs font-medium text-(--font-color-green)">Coordinates auto-pinned</span>
@@ -79,7 +97,7 @@ function Location() {
               <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full border border-(--border-color-gray) px-5 py-3 text-sm font-medium text-(--font-color-gray)" to="/user/topic">
                 <img src="/icons/i-arrow-left.svg" alt="Icon Arrow Left" />Back
               </Link>
-              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white)" to="/user/proof">
+              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white)" to="/user/proof" onClick={handleContinue}>
                 Continue<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
               </Link>
             </div>

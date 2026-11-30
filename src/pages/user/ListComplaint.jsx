@@ -1,8 +1,59 @@
 import { Link } from "react-router";
+import { useSelector } from "react-redux";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 
 function ListComplaint() {
+  const reports = useSelector((state) => state.report.reports);
+  const currentUser = useSelector((state) => state.auth.currentUser);
+
+  const userReports = reports
+    .filter((report) => String(report.userId) === String(currentUser?.id))
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleDateString("en-US", {
+      month: "short",
+      day: "2-digit"
+    });
+  };
+
+  const getStatusStyle = (status) => {
+    switch (status?.toLowerCase()) {
+      case "submitted":
+        return {
+          className: "border-(--border-color-gray-light) bg-(--bg-color-body) text-(--font-color-gray)",
+          icon: "/icons/i-clock.svg"
+        };
+
+      case "in review":
+        return {
+          className: "border-(--border-color-gray-light) bg-(--bg-color-orange-light) text-(--font-color-gray)",
+          icon: "/icons/i-search.svg"
+        };
+
+      case "resolved":
+        return {
+          className: "border-(--border-color-green-light) bg-(--bg-color-green-light) text-(--font-color-green)",
+          icon: "/icons/i-check-green.svg"
+        };
+
+      case "rejected":
+        return {
+          className: "border-(--border-color-gray-light) bg-(--bg-color-body) text-(--font-color-red)",
+          icon: "/icons/i-warning-red.svg"
+        };
+
+      default:
+        return {
+          className: "border-(--border-color-gray-light) bg-(--bg-color-body) text-(--font-color-gray)",
+          icon: "/icons/i-clock.svg"
+        };
+    }
+  };
+
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
       <NavLogin />
@@ -21,7 +72,7 @@ function ListComplaint() {
           </div>
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="font-['IBM_Plex_Mono'] text-xs tracking-wider text-(--font-color-gray-light) sm:text-sm">YOUR TRACKED RECORDS (2)</span>
+              <span className="font-['IBM_Plex_Mono'] text-xs tracking-wider text-(--font-color-gray-light) sm:text-sm">YOUR TRACKED RECORDS ({userReports.length})</span>
               <Link to="/user/topic" className="flex items-center gap-2 rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white)">
                 <img src="/icons/i-plus.svg" alt="Icon Plus" />File new complaint
               </Link>
@@ -36,34 +87,39 @@ function ListComplaint() {
                   <span className="font-['IBM_Plex_Mono'] text-[11px] font-medium tracking-wide text-(--font-color-gray)">SLA TARGET</span>
                   <span className="font-['IBM_Plex_Mono'] text-[11px] font-medium tracking-wide text-(--font-color-gray)">LAST UPDATE</span>
                 </div>
-                <div className="grid grid-cols-[0.9fr_3.2fr_1.7fr_1fr_1.5fr_0.6fr] items-center gap-3 border-b border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-4">
-                  <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-green)">CMP-2026-9472</span>
-                  <div className="flex flex-col gap-2">
-                    <span className="wrap-break-word text-xs font-semibold leading-normal text-(--font-color-black)">Pohon tumbang di depan Kebun Binatang samping Kampus ITB</span>
-                    <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray-light)">Jl. Tamansari depan Kebun Binatang</span>
+
+                {userReports.length > 0 ? (
+                  userReports.map((report) => {
+                    const statusStyle = getStatusStyle(report.status);
+
+                    return (
+                      <div key={report.id} className="grid grid-cols-[0.9fr_3.2fr_1.7fr_1fr_1.5fr_0.6fr] items-center gap-3 border-b border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-4 last:border-b-0">
+                        <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-green)">{report.reference}</span>
+                        <div className="flex flex-col gap-2">
+                          <Link to={`/detail-report/${report.id}`} className="wrap-break-word text-xs font-semibold leading-normal text-(--font-color-black) hover:text-(--font-color-green)">
+                            {report.anonymous ? "Warga Anonim" : report.title}
+                          </Link>
+                          <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray-light)">{report.location?.address || "-"}</span>
+                        </div>
+                        <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray)">{report.category?.bureau || "-"}</span>
+                        <span className={`flex w-fit items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium ${statusStyle.className}`}>
+                          <img src={statusStyle.icon} alt="" />
+                          {report.status || "Submitted"}
+                        </span>
+                        <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs leading-normal text-(--font-color-gray-light)">{report.category?.target || "-"}</span>
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{formatDate(report.updatedAt || report.createdAt)}</span>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="flex flex-col items-center justify-center gap-3 bg-(--bg-color-white) px-4 py-12 text-center">
+                    <span className="font-['Fraunces'] text-xl font-semibold text-(--font-color-black)">No complaints yet</span>
+                    <p className="max-w-md text-sm leading-relaxed text-(--font-color-gray)">You have not submitted any reports. Start by reporting an issue in your community.</p>
+                    <Link to="/user/topic" className="mt-2 flex items-center gap-2 rounded-full bg-(--bg-color-green) px-4 py-2.5 text-sm font-semibold text-(--font-color-white)">
+                      <img src="/icons/i-plus.svg" alt="Icon Plus" />File new complaint
+                    </Link>
                   </div>
-                  <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray)">Dinas Pertamanan dan Hutan Kota Bandung</span>
-                  <span className="flex w-fit items-center gap-1 rounded-full border border-(--border-color-gray-light) bg-(--bg-color-body) px-3 py-1.5 text-xs font-medium text-(--font-color-gray)">
-                    <img src="/icons/i-clock.svg" alt="Icon Clock" />Submitted
-                  </span>
-                  <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs leading-normal text-(--font-color-gray-light)">Awaiting verification</span>
-                  <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">Oct 30</span>
-                </div>
-                <div className="grid grid-cols-[0.9fr_3.2fr_1.7fr_1fr_1.5fr_0.6fr] items-center gap-3 bg-(--bg-color-white) px-3 py-4">
-                  <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-green)">CMP-2026-8841</span>
-                  <div className="flex flex-col gap-2">
-                    <span className="wrap-break-word text-xs font-semibold leading-normal text-(--font-color-black)">PAM clean drinking water pipeline burst flooding sidewalk in front of Cipete Raya MRT</span>
-                    <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray-light)">Jl. Fatmawati Raya No. 42 (depan Stasiun MRT Cipete Raya)</span>
-                  </div>
-                  <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray)">Perumda PAM JAYA (Clean Drinking Water)</span>
-                  <span className="flex w-fit items-center gap-1 rounded-full border border-(--border-color-gray-light) bg-(--bg-color-orange-light) px-3 py-1.5 text-xs font-medium text-(--font-color-gray)">
-                    <img src="/icons/i-search.svg" alt="Icon Search" />In review
-                  </span>
-                  <span className="flex items-start gap-1 wrap-break-word font-['IBM_Plex_Mono'] text-xs leading-normal text-(--font-color-red)">
-                    <img className="mt-px shrink-0 self-center" src="/icons/i-warning-red.svg" alt="Icon Warning" />Breached by 64h 2m
-                  </span>
-                  <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">Oct 29</span>
-                </div>
+                )}
               </div>
             </div>
           </div>

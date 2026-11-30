@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { useSelector } from "react-redux";
 import NavGlobal from "../../components/NavGlobal";
 import Footer from "../../components/Footer";
 
@@ -9,137 +10,114 @@ function LiveFeed() {
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [photosOnly, setPhotosOnly] = useState(false);
 
+  const reports = useSelector((state) => state.report.reports);
+
   const categories = [
-    { label: "All Issues (6)", icon: null },
-    { label: "Roads & Transit", icon: "i-warning.svg" },
-    { label: "Water & Sewage", icon: "i-water.svg" },
-    { label: "Street Lighting", icon: "i-lighting.svg" },
-    { label: "Sanitation & Waste", icon: "i-trashbin.svg" },
-    { label: "Public Parks & Trees", icon: "i-tree.svg" },
-    { label: "Noise & Disturbance", icon: "i-speaker.svg" },
-    { label: "Building & Zoning", icon: "i-building.svg" }
+    { label: `All Issues (${reports.length})`, value: "All", icon: null },
+    { label: "Roads & Transit", value: "Roads & Transit", icon: "i-warning.svg" },
+    { label: "Water & Sewage", value: "Water & Sewage", icon: "i-water.svg" },
+    { label: "Street Lighting", value: "Street Lighting", icon: "i-lighting.svg" },
+    { label: "Sanitation & Waste", value: "Sanitation & Waste", icon: "i-trashbin.svg" },
+    { label: "Public Parks & Trees", value: "Public Parks & Trees", icon: "i-tree.svg" },
+    { label: "Noise & Disturbance", value: "Noise & Disturbance", icon: "i-speaker.svg" },
+    { label: "Building & Zoning", value: "Building & Zoning", icon: "i-building.svg" }
   ];
 
   const statuses = ["All", "Submitted", "Received", "In review", "Assigned", "Awaiting your info", "Resolved", "Closed"];
 
-  const reports = [
-    {
-      image: "/images/article-1.png",
-      imageAlt: "Article 1",
-      status: "In review",
-      statusIcon: "i-search.svg",
-      statusClass: "border-(--border-color-orange-light) bg-(--bg-color-orange-light) text-(--font-color-orange)",
-      id: "CMP-2026-8841",
-      agency: "Perumda PAM JAYA (Clean Drinking Water)",
-      title: "PAM clean drinking water pipeline burst flooding sidewalk in front of Cipete Raya MRT",
-      likes: "148",
-      proof: "2 proof",
-      date: "Oct 29",
-      location: "Jl. Fatmawati Raya No. 42 (depan Stasiun MRT Cipete Raya)",
-      category: "Water & Sewage",
-      link: "/detail-report",
-      disabled: false
-    },
-    {
-      image: "/images/article-2.png",
-      imageAlt: "Article 2",
-      status: "Assigned",
-      statusIcon: "i-user-check.svg",
-      statusClass: "border-(--border-color-blue-light) bg-(--bg-color-blue-light) text-(--font-color-blue)",
-      id: "CMP-2026-8819",
-      agency: "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)",
-      title: "Severe 15cm asphalt cavity in TransJakarta corridor causing motorbike rim damage",
-      likes: "92",
-      proof: "1 proof",
-      date: "Oct 28",
-      location: "Jl. Gatot Subroto Kav. 38 (depan Menara Mulia, Jalur TransJakarta)",
-      category: "Roads & Transit",
-      link: "#",
-      disabled: false
-    },
-    {
-      image: "/images/article-3.png",
-      imageAlt: "Article 3",
-      status: "Resolved",
-      statusIcon: "i-check-circle.svg",
-      statusClass: "border-(--border-color-green-light) bg-(--bg-color-green-light) text-(--font-color-green)",
-      id: "CMP-2026-8794",
-      agency: "Dinas Perhubungan DKI Jakarta (PJU & Traffic)",
-      title: "Complete PJU streetlight outage spanning 300 meters along residential corridor",
-      likes: "64",
-      proof: "1 proof",
-      date: "Oct 28",
-      location: "Jl. Tebet Barat Dalam Raya No. 24, RT 08 / RW 03",
-      category: "Street Lighting",
-      link: "#",
-      disabled: true
-    },
-    {
-      image: "/images/article-4.png",
-      imageAlt: "Article 4",
-      status: "In review",
-      statusIcon: "i-search.svg",
-      statusClass: "border-(--border-color-orange-light) bg-(--bg-color-orange-light) text-(--font-color-orange)",
-      id: "CMP-2026-8720",
-      agency: "Dinas Lingkungan Hidup DKI Jakarta (Waste & Rivers)",
-      title: "Illegal household trash accumulation obstructing drainage at Kali Krukut Kemang",
-      likes: "78",
-      proof: "1 proof",
-      date: "Oct 29",
-      location: "Kampung Kemang, RT 02 / RW 01 (bantaran Kali Krukut)",
-      category: "Sanitation & Waste",
-      link: "#",
-      disabled: false
-    },
-    {
-      image: "/images/article-5.png",
-      imageAlt: "Article 5",
-      status: "Assigned",
-      statusIcon: "i-user-check.svg",
-      statusClass: "border-(--border-color-blue-light) bg-(--bg-color-blue-light) text-(--font-color-blue)",
-      id: "CMP-2026-8650",
-      agency: "Dinas Pertamanan dan Hutan Kota DKI Jakarta",
-      title: "Hazardous decayed Trembesi tree limb at risk of collapse over walking path",
-      likes: "45",
-      proof: "1 proof",
-      date: "Oct 28",
-      location: "Taman Suropati (sisi timur, dekat patung ASEAN)",
-      category: "Public Parks & Trees",
-      link: "#",
-      disabled: false
-    },
-    {
-      image: null,
-      imageAlt: "",
-      status: "Submitted",
-      statusIcon: "i-clock.svg",
-      statusClass: "border-(--border-color-gray) bg-(--bg-color-gray) text-(--font-color-gray)",
-      id: "CMP-2026-8601",
-      agency: "Satpol PP Provinsi DKI Jakarta (Public Order)",
-      title: "Heavy excavation equipment operating past 22:00 WIB in residential alley",
-      likes: "39",
-      proof: "1 proof",
-      date: "Oct 29",
-      location: "Jl. Senopati No. 18, RT 06 / RW 02",
-      category: "Noise & Disturbance",
-      link: "#",
-      disabled: false
+  const getStatusStyle = (status) => {
+    switch (status?.toLowerCase()) {
+      case "submitted":
+        return {
+          icon: "i-clock.svg",
+          className: "border-(--border-color-gray) bg-(--bg-color-gray) text-(--font-color-gray)"
+        };
+
+      case "received":
+        return {
+          icon: "i-inbox.svg",
+          className: "border-(--border-color-green-light) bg-(--bg-color-green-light) text-(--font-color-green)"
+        };
+
+      case "in review":
+        return {
+          icon: "i-search.svg",
+          className: "border-(--border-color-orange-light) bg-(--bg-color-orange-light) text-(--font-color-orange)"
+        };
+
+      case "assigned":
+        return {
+          icon: "i-user-check.svg",
+          className: "border-(--border-color-blue-light) bg-(--bg-color-blue-light) text-(--font-color-blue)"
+        };
+
+      case "awaiting your info":
+        return {
+          icon: "i-clock.svg",
+          className: "border-(--border-color-orange-light) bg-(--bg-color-orange-light) text-(--font-color-orange)"
+        };
+
+      case "resolved":
+        return {
+          icon: "i-check-circle.svg",
+          className: "border-(--border-color-green-light) bg-(--bg-color-green-light) text-(--font-color-green)"
+        };
+
+      case "closed":
+        return {
+          icon: "i-check-circle.svg",
+          className: "border-(--border-color-gray) bg-(--bg-color-gray) text-(--font-color-gray)"
+        };
+
+      default:
+        return {
+          icon: "i-clock.svg",
+          className: "border-(--border-color-gray) bg-(--bg-color-gray) text-(--font-color-gray)"
+        };
     }
-  ];
+  };
 
-  const filteredReports = reports.filter((report) => {
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric"
+    });
+  };
+
+  const publicReports = [...reports].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
+  const filteredReports = publicReports.filter((report) => {
+    const status = report.status || "Submitted";
+    const category = report.category?.name || "";
+    const agency = report.category?.bureau || "";
+    const location = report.location?.address || "";
+
     const matchesSearch = [
-      report.id,
-      report.agency,
+      report.reference,
+      agency,
       report.title,
-      report.location,
-      report.category,
-      report.status
-    ].some((value) => value.toLowerCase().includes(search.toLowerCase()));
+      location,
+      category,
+      status
+    ].some((value) =>
+      String(value || "").toLowerCase().includes(search.toLowerCase())
+    );
 
-    const matchesCategory = selectedCategory === "All" || report.category === selectedCategory;
-    const matchesStatus = selectedStatus === "All" || report.status === selectedStatus;
-    const matchesPhotos = !photosOnly || report.image !== null;
+    const matchesCategory =
+      selectedCategory === "All" || category === selectedCategory;
+
+    const matchesStatus =
+      selectedStatus === "All" || status === selectedStatus;
+
+    const hasPhoto = (report.evidence || []).some((file) =>
+      file.type?.startsWith("image/")
+    );
+
+    const matchesPhotos = !photosOnly || hasPhoto;
 
     return matchesSearch && matchesCategory && matchesStatus && matchesPhotos;
   });
@@ -170,8 +148,8 @@ function LiveFeed() {
           </div>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
-              <label key={category.label} className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-gray) transition-colors hover:bg-(--bg-color-gray) has-checked:border-(--font-color-green) has-checked:bg-(--font-color-green) has-checked:font-semibold has-checked:text-white sm:px-4">
-                <input className="hidden" type="radio" name="category" checked={selectedCategory === (category.icon === null ? "All" : category.label)} onChange={() => setSelectedCategory(category.icon === null ? "All" : category.label)} />
+              <label key={category.value} className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-gray) transition-colors hover:bg-(--bg-color-gray) has-checked:border-(--font-color-green) has-checked:bg-(--font-color-green) has-checked:font-semibold has-checked:text-white sm:px-4">
+                <input className="hidden" type="radio" name="category" checked={selectedCategory === category.value} onChange={() => setSelectedCategory(category.value)} />
                 {category.icon && <img src={`/icons/${category.icon}`} alt="" />}
                 {category.label}
               </label>
@@ -194,44 +172,58 @@ function LiveFeed() {
           </div>
         </div>
         <article className="mt-6 flex flex-col overflow-hidden rounded-2xl border border-(--border-color-gray) bg-(--bg-color-white)">
-          {filteredReports.map((report, index) => (
-            <div key={report.id} className={`flex flex-col items-start gap-3 px-3 py-4 sm:px-4 md:flex-row md:items-center md:gap-3 ${index !== filteredReports.length - 1 ? "border-b border-(--border-color-gray)" : ""}`}>
-              {report.image ? (
-                <img className="h-20 w-20 shrink-0 rounded-xl object-cover" src={report.image} alt={report.imageAlt} />
-              ) : (
-                <div className="hidden h-20 w-20 shrink-0 md:block"></div>
-              )}
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium ${report.statusClass} ${report.status === "Submitted" ? "opacity-80" : ""}`}>
-                    <img src={`/icons/${report.statusIcon}`} alt="" />{report.status}
-                  </span>
-                  <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{report.id}</span>
-                  <span className="text-xs text-(--font-color-gray-light)">·</span>
-                  <span className="wrap-break-words text-xs font-semibold text-(--font-color-black)">{report.agency}</span>
+          {filteredReports.length > 0 ? (
+            filteredReports.map((report, index) => {
+              const statusStyle = getStatusStyle(report.status);
+              const imageEvidence = (report.evidence || []).find((file) =>
+                file.type?.startsWith("image/")
+              );
+
+              return (
+                <div key={report.id} className={`flex flex-col items-start gap-3 px-3 py-4 sm:px-4 md:flex-row md:items-center md:gap-3 ${index !== filteredReports.length - 1 ? "border-b border-(--border-color-gray)" : ""}`}>
+                  {imageEvidence ? (
+                    <img className="h-20 w-20 shrink-0 rounded-xl object-cover" src={imageEvidence.data} alt={imageEvidence.name} />
+                  ) : (
+                    <div className="hidden h-20 w-20 shrink-0 md:block"></div>
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium ${statusStyle.className}`}>
+                        <img src={`/icons/${statusStyle.icon}`} alt="" />{report.status || "Submitted"}
+                      </span>
+                      <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{report.reference}</span>
+                      <span className="text-xs text-(--font-color-gray-light)">·</span>
+                      <span className="wrap-break-words text-xs font-semibold text-(--font-color-black)">{report.category?.bureau || "-"}</span>
+                    </div>
+                    <span className={`text-sm font-semibold leading-normal ${report.status === "Submitted" ? "text-(--font-color-green)" : "text-(--font-color-black)"}`}>{report.title}</span>
+                    <div className="flex flex-wrap items-center gap-1 text-xs leading-normal text-(--font-color-gray-light)">
+                      <img className="shrink-0" src="/icons/i-map-pin.svg" alt="Icon Map Pin" width="12" height="12" />
+                      <span>{report.location?.address || "-"}</span>
+                      <span>·</span>
+                      <span>{report.category?.name || "-"}</span>
+                    </div>
+                  </div>
+                  <div className="flex w-full shrink-0 flex-wrap items-center gap-3 md:w-auto md:pl-2">
+                    <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-2 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)">
+                      <img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />0
+                    </span>
+                    <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-2 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)">
+                      <img src="/icons/i-list-green.svg" alt="Icon List" />{(report.evidence || []).length} proof
+                    </span>
+                    <span className="whitespace-nowrap font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{formatDate(report.createdAt)}</span>
+                    <Link className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-(--font-color-green) transition-colors hover:bg-(--bg-color-gray)" to={`/detail-report/${report.id}`}>
+                      Track<img src="/icons/i-arrow-right-green.svg" alt="Icon Arrow Right" />
+                    </Link>
+                  </div>
                 </div>
-                <span className={`text-sm font-semibold leading-normal ${report.status === "Submitted" ? "text-(--font-color-green)" : "text-(--font-color-black)"}`}>{report.title}</span>
-                <div className="flex flex-wrap items-center gap-1 text-xs leading-normal text-(--font-color-gray-light)">
-                  <img className="shrink-0" src="/icons/i-map-pin.svg" alt="Icon Map Pin" width="12" height="12" />
-                  <span>{report.location}</span>
-                  <span>·</span>
-                  <span>{report.category}</span>
-                </div>
-              </div>
-              <div className="flex w-full shrink-0 flex-wrap items-center gap-3 md:w-auto md:pl-2">
-                <span className={`flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-2 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray) ${report.disabled ? "opacity-50" : ""}`}>
-                  <img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />{report.likes}
-                </span>
-                <span className="flex items-center gap-1 whitespace-nowrap font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)">
-                  <img src="/icons/i-list-green.svg" alt="Icon List" />{report.proof}
-                </span>
-                <span className="whitespace-nowrap font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{report.date}</span>
-                <Link className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-(--font-color-green) transition-colors hover:bg-(--bg-color-gray)" to={report.link}>
-                  Track<img src="/icons/i-arrow-right-green.svg" alt="Icon Arrow Right" />
-                </Link>
-              </div>
+              );
+            })
+          ) : (
+            <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
+              <h2 className="font-['Fraunces'] text-xl font-semibold text-(--font-color-black)">No reports found</h2>
+              <p className="text-xs text-(--font-color-gray-light)">Try changing your search keyword or filters.</p>
             </div>
-          ))}
+          )}
         </article>
       </main>
       <Footer />

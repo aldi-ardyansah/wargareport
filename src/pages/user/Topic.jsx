@@ -1,8 +1,76 @@
 import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
+import { updateCategory } from "../../features/report/reportSlice";
 
 export default function Topic() {
+  const dispatch = useDispatch();
+  const selectedCategory = useSelector((state) => state.report.draft.category);
+
+  const categories = {
+    "roads-transit": {
+      id: "roads-transit",
+      name: "Roads & Transit",
+      bureau: "Dinas Bina Marga DKI Jakarta",
+      description: "Pothole / Sidewalk (Trotoar)",
+      target: "48h"
+    },
+    "water-sewage": {
+      id: "water-sewage",
+      name: "Water & Sewage",
+      bureau: "Perumda PAM JAYA",
+      description: "Water Burst / Pipa Bocor",
+      target: "24h"
+    },
+    "street-lighting": {
+      id: "street-lighting",
+      name: "Street Lighting",
+      bureau: "Dinas Perhubungan DKI Jakarta",
+      description: "Dark Street / PJU Padam",
+      target: "72h"
+    },
+    "sanitation-waste": {
+      id: "sanitation-waste",
+      name: "Sanitation & Waste",
+      bureau: "Dinas Lingkungan Hidup DKI Jakarta",
+      description: "Trash Pile / Sampah Liar",
+      target: "36h"
+    },
+    "public-parks-trees": {
+      id: "public-parks-trees",
+      name: "Public Parks & Trees",
+      bureau: "Dinas Pertamanan dan Hutan Kota DKI Jakarta",
+      description: "Hazardous Tree / Rawan Tumbang",
+      target: "48h"
+    },
+    "noise-disturbance": {
+      id: "noise-disturbance",
+      name: "Noise & Disturbance",
+      bureau: "Satpol PP Provinsi DKI Jakarta",
+      description: "Late-night Noise / Ketertiban",
+      target: "48h"
+    },
+    "building-zoning": {
+      id: "building-zoning",
+      name: "Building & Zoning",
+      bureau: "Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)",
+      description: "Unsafe Construction / Bangunan",
+      target: "72h"
+    }
+  };
+
+  const handleCategoryChange = (value) => {
+    dispatch(updateCategory(categories[value]));
+  };
+
+  const handleContinue = (event) => {
+    if (!selectedCategory) {
+      event.preventDefault();
+      alert("Please select a report category first.");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
       <NavLogin />
@@ -46,7 +114,7 @@ export default function Topic() {
             </div>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="roads-transit" className="sr-only" />
+                <input type="radio" name="topic" value="roads-transit" checked={selectedCategory?.id === "roads-transit"} onChange={() => handleCategoryChange("roads-transit")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-warning-green.svg" alt="Icon Warning" />
                   Roads & Transit
@@ -56,7 +124,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Potholes, broken sidewalk slabs, damaged drainage grates</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="water-sewage" className="sr-only" />
+                <input type="radio" name="topic" value="water-sewage" checked={selectedCategory?.id === "water-sewage"} onChange={() => handleCategoryChange("water-sewage")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-water-green.svg" alt="Icon Water" />
                   Water & Sewage
@@ -66,7 +134,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Pipeline bursts, flooding tap leaks, dry taps</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="street-lighting" className="sr-only" />
+                <input type="radio" name="topic" value="street-lighting" checked={selectedCategory?.id === "street-lighting"} onChange={() => handleCategoryChange("street-lighting")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-lighting-green.svg" alt="Icon Lighting" />
                   Street Lighting
@@ -76,7 +144,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Dark street lamps (PJU), damaged base poles, broken traffic signals</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="sanitation-waste" className="sr-only" />
+                <input type="radio" name="topic" value="sanitation-waste" checked={selectedCategory?.id === "sanitation-waste"} onChange={() => handleCategoryChange("sanitation-waste")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-trashbin-green.svg" alt="Icon Trashbin" />
                   Sanitation & Waste
@@ -86,7 +154,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Illegal dump spots in alleys, overflowing TPS bins, river refuse</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="public-parks-trees" className="sr-only" />
+                <input type="radio" name="topic" value="public-parks-trees" checked={selectedCategory?.id === "public-parks-trees"} onChange={() => handleCategoryChange("public-parks-trees")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-tree-green.svg" alt="Icon Tree" />
                   Public Parks & Trees
@@ -96,7 +164,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Falling branches (pohon rawan tumbang), RPTRA playground hazards</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="noise-disturbance" className="sr-only" />
+                <input type="radio" name="topic" value="noise-disturbance" checked={selectedCategory?.id === "noise-disturbance"} onChange={() => handleCategoryChange("noise-disturbance")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-speaker-green.svg" alt="Icon Speaker" />
                   Noise & Disturbance
@@ -106,7 +174,7 @@ export default function Topic() {
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Nocturnal construction past 22:00 WIB, sidewalk encroachment</p>
               </label>
               <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
-                <input type="radio" name="topic" value="building-zoning" className="sr-only" />
+                <input type="radio" name="topic" value="building-zoning" checked={selectedCategory?.id === "building-zoning"} onChange={() => handleCategoryChange("building-zoning")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-building-green.svg" alt="Icon Building" />
                   Building & Zoning
@@ -118,7 +186,7 @@ export default function Topic() {
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-(--border-color-gray-light) pt-4">
               <Link to="/live-feed" className="px-4 py-2 text-sm font-semibold text-(--font-color-green)">Cancel</Link>
-              <Link to="/user/location" className="flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white)">
+              <Link to="/user/location" onClick={handleContinue} className="flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white)">
                 Continue<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
               </Link>
             </div>

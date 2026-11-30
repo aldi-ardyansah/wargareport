@@ -35,6 +35,7 @@ function App() {
         <Route path="/track" element={<Track />} />
         <Route path="/help" element={<Help />} />
         <Route path="/detail-report" element={<DetailReport />} />
+        <Route path="/detail-report/:id" element={<DetailReport />} />
         <Route path="/not-found" element={<NotFound />} />
 
         <Route element={<ProtectedRoute allowedRole="user" />}>

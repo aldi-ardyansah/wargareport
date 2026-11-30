@@ -71,7 +71,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)"><img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />148</span>
-                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="/detail-report">Inspect<br />→</Link>
+                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="#">Inspect<br />→</Link>
                 </div>
               </div>
             </div>
