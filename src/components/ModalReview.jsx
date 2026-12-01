@@ -1,80 +1,431 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { updateReportRouting, rejectReport } from "../features/report/reportSlice";
+import { selectOfficers } from "../features/officer/officerSlice";
+import { selectAgencies } from "../features/agency/agencySlice";
 
-function ModalReview({ isOpen, onClose }) {
-  if (!isOpen) return null;
+const categories = [
+  { value: "roads-transit", label: "Roads & Transit" },
+  { value: "water-sewage", label: "Water & Sewage" },
+  { value: "street-lighting", label: "Street Lighting" },
+  { value: "sanitation-waste", label: "Sanitation & Waste" },
+  { value: "public-parks-trees", label: "Public Parks & Trees" },
+  { value: "noise-disturbance", label: "Noise & Disturbance" },
+  { value: "building-zoning", label: "Building & Zoning" }
+];
+
+function getCategoryValue(value) {
+  if (typeof value === "object" && value !== null) {
+    return categories.find(
+      (item) =>
+        item.value === value.id ||
+        item.label === value.name ||
+        item.value === value.value
+    )?.value || "";
+  }
+
+  return value || "";
+}
+
+function getAgencyName(value) {
+  const legacyAgencyNames = {
+    "PAM JAYA": "Perumda PAM JAYA (Clean Drinking Water)",
+    "Dinas Bina Marga": "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)"
+  };
+
+  if (typeof value === "object" && value !== null) {
+    value = value.name || "";
+  }
+
+  return legacyAgencyNames[value] || value || "";
+}
+
+function ModalReview({ isOpen, onClose, report }) {
+  const dispatch = useDispatch();
+  const officers = useSelector(selectOfficers);
+  const agencies = useSelector(selectAgencies);
+
+  const [category, setCategory] = useState(getCategoryValue(report?.category));
+  const [agency, setAgency] = useState(getAgencyName(report?.agency));
+  const [officer, setOfficer] = useState(report?.officer?.id || "");
+  const [priority, setPriority] = useState(report?.priority || "Standard");
+  const [slaHours, setSlaHours] = useState(report?.slaHours || 48);
+  const [note, setNote] = useState("");
+  const [rejectionReason, setRejectionReason] = useState("");
+  const [isRejecting, setIsRejecting] = useState(false);
+  const [error, setError] = useState("");
+
+  if (!isOpen || !report) return null;
+
+  const agencyList = Array.isArray(agencies) ? agencies : [];
+  const officerList = Array.isArray(officers) ? officers : [];
+
+  const selectedAgency = agencyList.find(
+    (item) => item.name === agency
+  );
+
+  const availableOfficers = officerList.filter(
+    (item) =>
+      String(item.agencyId) === String(selectedAgency?.id) &&
+      item.status === "Active"
+  );
+
+  function handleAgencyChange(value) {
+    setAgency(value);
+    setOfficer("");
+  }
+
+  function handleVerify() {
+    if (!category || !agency || !officer || !priority || !slaHours) {
+      setError("Please complete all routing fields.");
+      return;
+    }
+
+    if (!selectedAgency) {
+      setError("Please select a valid agency.");
+      return;
+    }
+
+    const selectedOfficer = availableOfficers.find(
+      (item) => String(item.id) === String(officer)
+    );
+
+    if (!selectedOfficer) {
+      setError("Please select an active officer.");
+      return;
+    }
+
+    dispatch(
+      updateReportRouting({
+        reportId: report.id,
+        category,
+        agencyId: selectedAgency.id,
+        agency,
+        officer: selectedOfficer,
+        priority,
+        slaHours: Number(slaHours),
+        note
+      })
+    );
+
+    onClose();
+  }
+
+  function handleReject() {
+    if (!rejectionReason.trim()) {
+      setError("Please provide a reason for rejecting this report.");
+      return;
+    }
+
+    dispatch(
+      rejectReport({
+        reportId: report.id,
+        reason: rejectionReason.trim()
+      })
+    );
+
+    onClose();
+  }
+
+  function formatDate(date) {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleString("en-US", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Jakarta"
+    });
+  }
 
   return (
     <div className="fixed inset-0 z-2000 flex justify-end bg-black/50">
-      <div className="flex h-full w-[90%] flex-col overflow-y-auto border-l border-(--border-color-gray) bg-(--bg-color-white) sm:w-full sm:max-w-105">
-        <div className="sticky top-0 flex shrink-0 items-center justify-between border-b border-(--border-color-gray) bg-(--bg-color-gray) px-4 py-4 sm:px-5 sm:py-5">
-          <div className="flex flex-col gap-1">
-            <span className="font-['IBM_Plex_Mono'] text-xs tracking-widest text-(--font-color-gray-light)">ESCALATION DESK</span>
-            <h2 className="font-['Fraunces'] text-lg font-semibold text-(--font-color-black)">Verify incoming report</h2>
+      <div className="flex h-full w-[90%] flex-col overflow-hidden border-l border-(--border-color-gray) bg-(--bg-color-white) sm:w-full sm:max-w-105">
+        <div className="flex shrink-0 items-start justify-between border-b border-(--border-color-gray) bg-(--bg-color-gray) px-4 py-4">
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className="font-['IBM_Plex_Mono'] text-[10px] tracking-widest text-(--font-color-gray-light)">
+              ESCALATION DESK
+            </span>
+            <h2 className="font-['Fraunces'] text-sm font-semibold leading-tight text-(--font-color-black)">
+              Verify incoming report
+            </h2>
           </div>
-          <button type="button" onClick={onClose} className="text-xl text-(--font-color-gray)">×</button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="ml-3 shrink-0 text-lg text-(--font-color-gray) hover:text-(--font-color-black)"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5">
-          <div className="flex flex-col gap-1 rounded-xl border border-dashed border-(--border-color-gray) bg-(--bg-color-gray) p-3">
-            <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">CMP-2026-8601</span>
-            <h3 className="text-base font-semibold leading-relaxed text-(--font-color-black)">Heavy excavation equipment operating past 22:00 WIB in residential alley</h3>
-            <p className="text-sm leading-relaxed text-(--font-color-gray)">Continuous hydraulic jackhammer and pile driver activity past 22:00 WIB at commercial construction site behind Jl. Senopati No. 18. Violates peaceful night hours under Perda No. 8/2007.</p>
-            <p className="font-['IBM_Plex_Mono'] text-sm leading-relaxed text-(--font-color-gray-light)">Jl. Senopati No. 18, RT 06 / RW 02 · Selong, Kebayoran Baru, Jakarta Selatan</p>
-            <p className="font-['IBM_Plex_Mono'] text-sm text-(--font-color-gray-light)">Reported by an anonymous resident</p>
-            <p className="font-['IBM_Plex_Mono'] text-sm text-(--font-color-gray-light)">1 evidence file · submitted Nov 20, 07:09 AM GMT+7</p>
-            <Link to="/admin/review-report" className="text-sm font-semibold text-(--font-color-green)">Open full case record →</Link>
-          </div>
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <div className="flex flex-col gap-3">
+              <section className="flex flex-col gap-2 rounded-xl border border-dashed border-(--border-color-gray) bg-(--bg-color-gray) p-3">
+                <span className="font-['IBM_Plex_Mono'] text-[10px] text-(--font-color-green)">
+                  {report.reference || "-"}
+                </span>
 
-          <button type="button" className="flex items-center gap-2 rounded-xl border border-(--border-color-gray) px-3 py-3 text-left text-xs font-medium text-(--font-color-gray)">
-            <span>•</span>
-            Review attached evidence (1)
-          </button>
+                <h3 className="font-['Fraunces'] text-sm font-semibold leading-relaxed text-(--font-color-black)">
+                  {report.title || "Untitled report"}
+                </h3>
 
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CATEGORY</label>
-              <select className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none">
-                <option>Noise & Disturbance</option>
-                <option>Infrastructure</option>
-                <option>Public Safety</option>
-                <option>Environment</option>
-              </select>
-            </div>
+                <p className="font-['Public_Sans'] text-xs leading-relaxed text-(--font-color-gray)">
+                  {report.description || report.review?.description || "-"}
+                </p>
 
-            <div className="flex flex-col gap-1">
-              <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">ROUTE TO AGENCY</label>
-              <select className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none">
-                <option>Satpol PP Provinsi DKI Jakarta (Public Order)</option>
-              </select>
-            </div>
+                <div className="flex flex-col gap-1 font-['IBM_Plex_Mono'] text-[10px] leading-relaxed text-(--font-color-gray-light)">
+                  <span>
+                    {report.location?.address || "-"}
+                  </span>
+                  <span>
+                    Reported by {report.review?.anonymous ? "an anonymous resident" : report.review?.reporterName || "a resident"}
+                  </span>
+                  <span>
+                    {report.evidence?.length || 0} evidence file(s) · submitted {formatDate(report.createdAt)}
+                  </span>
+                </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1">
-                <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">PRIORITY</label>
-                <select className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none">
-                  <option>Standard</option>
-                  <option>High</option>
-                  <option>Urgent</option>
+                <a
+                  href={`/detail-report/${report.id}`}
+                  className="font-['Public_Sans'] text-xs font-semibold text-(--font-color-green) hover:underline"
+                >
+                  Open full case record →
+                </a>
+              </section>
+
+              <section className="flex items-center justify-between rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3">
+                <span className="font-['Public_Sans'] text-xs text-(--font-color-gray)">
+                  Review attached evidence ({report.evidence?.length || 0})
+                </span>
+                <span className="text-xs text-(--font-color-gray-light)">
+                  •
+                </span>
+              </section>
+
+              {report.evidence?.length > 0 && (
+                <section className="flex flex-col gap-2">
+                  {report.evidence.map((file, index) => (
+                    <a
+                      key={file.id || index}
+                      href={file.data || file.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                    >
+                      <span className="min-w-0 truncate font-['Public_Sans']">
+                        {file.name || `Evidence ${index + 1}`}
+                      </span>
+                      <span className="shrink-0 font-['Public_Sans'] text-(--font-color-green)">
+                        View ↗
+                      </span>
+                    </a>
+                  ))}
+                </section>
+              )}
+
+              <section className="flex flex-col gap-1.5">
+                <label className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                  CATEGORY
+                </label>
+
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                >
+                  <option value="">Select category</option>
+                  {categories.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
                 </select>
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">SLA WINDOW (HOURS)</label>
-                <input type="number" defaultValue="48" className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
-              </div>
-            </div>
+              </section>
 
-            <div className="flex flex-col gap-2">
-              <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">ROUTING / AUDIT NOTE</label>
-              <textarea rows="4" placeholder="Evidence check, priority override, or reason for rejection..." className="w-full resize-none rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3 text-sm text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)" />
-              <span className="text-xs text-(--font-color-gray-light)">Required when rejecting. Saved to the public audit trail.</span>
+              <section className="flex flex-col gap-1.5">
+                <label className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                  ROUTE TO AGENCY
+                </label>
+
+                <select
+                  value={agency}
+                  onChange={(e) => handleAgencyChange(e.target.value)}
+                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                >
+                  <option value="">Select agency</option>
+                  {agencyList.map((item) => (
+                    <option key={item.id} value={item.name}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </section>
+
+              <section className="flex flex-col gap-1.5">
+                <label className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                  ASSIGNED OFFICER
+                </label>
+
+                <select
+                  value={officer}
+                  onChange={(e) => setOfficer(e.target.value)}
+                  disabled={!agency}
+                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green) disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <option value="">
+                    {agency ? "Select officer" : "Select an agency first"}
+                  </option>
+                  {availableOfficers.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name} — {item.badgeId}
+                    </option>
+                  ))}
+                </select>
+
+                {agency && availableOfficers.length === 0 && (
+                  <span className="font-['Public_Sans'] text-[10px] text-red-600">
+                    No active officers are registered under this agency.
+                  </span>
+                )}
+              </section>
+
+              <section className="grid grid-cols-2 gap-3">
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                    PRIORITY
+                  </span>
+
+                  <select
+                    value={priority}
+                    onChange={(e) => setPriority(e.target.value)}
+                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  >
+                    <option value="Standard">Standard</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                    SLA WINDOW (HOURS)
+                  </span>
+
+                  <select
+                    value={slaHours}
+                    onChange={(e) => setSlaHours(Number(e.target.value))}
+                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  >
+                    <option value={24}>24</option>
+                    <option value={36}>36</option>
+                    <option value={48}>48</option>
+                    <option value={72}>72</option>
+                    <option value={168}>168 (7 days)</option>
+                  </select>
+                </label>
+              </section>
+
+              <section className="flex flex-col gap-1.5">
+                <label className="font-['IBM_Plex_Mono'] text-[10px] tracking-wider text-(--font-color-gray)">
+                  ROUTING / AUDIT NOTE
+                </label>
+
+                <textarea
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  rows={3}
+                  placeholder="Evidence check, priority override, or reason for rejection..."
+                  className="w-full resize-none rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)"
+                />
+
+                <span className="font-['Public_Sans'] text-[10px] text-(--font-color-gray-light)">
+                  Required when rejecting. Saved to the public audit trail.
+                </span>
+              </section>
+
+              {error && (
+                <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-3 font-['Public_Sans'] text-xs text-red-700">
+                  {error}
+                </p>
+              )}
+
+              {isRejecting && (
+                <section className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-3">
+                  <h3 className="font-['Fraunces'] text-sm font-semibold text-red-800">
+                    Reject this report
+                  </h3>
+
+                  <p className="font-['Public_Sans'] text-xs leading-relaxed text-red-700">
+                    Provide a reason for rejecting this report.
+                  </p>
+
+                  <textarea
+                    value={rejectionReason}
+                    onChange={(e) => setRejectionReason(e.target.value)}
+                    rows={3}
+                    placeholder="Enter rejection reason..."
+                    className="w-full resize-none rounded-xl border border-red-200 bg-white px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none"
+                  />
+
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsRejecting(false);
+                        setRejectionReason("");
+                        setError("");
+                      }}
+                      className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleReject}
+                      className="rounded-full bg-red-700 px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white hover:bg-red-800"
+                    >
+                      Confirm rejection
+                    </button>
+                  </div>
+                </section>
+              )}
             </div>
           </div>
 
-          <div className="mt-auto flex flex-col-reverse items-stretch gap-2 border-t border-(--border-color-gray) pt-4 sm:flex-row sm:items-center sm:justify-end">
-            <button type="button" onClick={onClose} className="w-full rounded-full border border-(--border-color-gray) px-4 py-2 text-xs font-semibold text-(--font-color-black) sm:w-auto">Cancel</button>
-            <button type="button" className="w-full rounded-full bg-(--bg-color-red) px-4 py-2 text-xs font-semibold text-white sm:w-auto">Reject report</button>
-            <button type="button" className="w-full rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) sm:w-auto">Verify & route</button>
-          </div>
+          {!isRejecting && (
+            <div className="flex flex-col-reverse gap-2 border-t border-(--border-color-gray) px-4 py-4 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsRejecting(true);
+                  setError("");
+                }}
+                className="rounded-full bg-red-700 px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white hover:bg-red-800"
+              >
+                Reject report
+              </button>
+
+              <button
+                type="button"
+                onClick={handleVerify}
+                className="rounded-full bg-(--bg-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-white) hover:opacity-90"
+              >
+                Verify & route
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

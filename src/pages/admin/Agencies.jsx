@@ -1,104 +1,43 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 import NavAdmin from "../../components/NavAdmin";
 import Footer from "../../components/Footer";
 import ModalCreateAgency from "../../components/ModalCreateAgency";
 import ModalEditAgency from "../../components/ModalEditAgency";
-
-const initialAgencies = [
-  {
-    name: "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)",
-    jurisdiction: "Jalan protokol, trotoar pejalan kaki, jembatan penyeberangan orang (JPO), dan grill saluran air",
-    hotline: "+62 (21) 384-5120",
-    email: "pengaduan@binamarga.jakarta.go.id",
-    address: "Jl. Taman Jatibaru No. 1, Gambir, Jakarta Pusat 10150",
-    response: 2.1,
-    cases: 142,
-  },
-  {
-    name: "Perumda PAM JAYA (Clean Drinking Water)",
-    jurisdiction: "Clean drinking water distribution, water supply, and pipeline maintenance",
-    hotline: "+62 (21) 570-4250",
-    email: "layanan@pamjaya.co.id",
-    address: "DKI Jakarta",
-    response: 1.4,
-    cases: 64,
-  },
-  {
-    name: "Dinas Perhubungan DKI Jakarta (PJU & Traffic)",
-    jurisdiction: "Public street lighting, traffic management, and transportation facilities",
-    hotline: "+62 (21) 350-1349",
-    email: "dispatch@dishub.jakarta.go.id",
-    address: "DKI Jakarta",
-    response: 1.8,
-    cases: 95,
-  },
-  {
-    name: "Dinas Lingkungan Hidup DKI Jakarta (Waste & Rivers)",
-    jurisdiction: "Waste management, sanitation, river cleanliness, and environmental services",
-    hotline: "+62 (21) 809-2740",
-    email: "satgas.kebersihan@lingkunganhidup.jakarta.go.id",
-    address: "DKI Jakarta",
-    response: 1.6,
-    cases: 89,
-  },
-  {
-    name: "Dinas Pertamanan dan Hutan Kota DKI Jakarta",
-    jurisdiction: "Public parks, urban forests, trees, and green open spaces",
-    hotline: "+62 (21) 532-8454",
-    email: "forestry@pertamanan.jakarta.go.id",
-    address: "DKI Jakarta",
-    response: 2.8,
-    cases: 41,
-  },
-  {
-    name: "Satpol PP Provinsi DKI Jakarta (Public Order)",
-    jurisdiction: "Public order, public disturbances, and enforcement of local regulations",
-    hotline: "+62 (21) 382-2255",
-    email: "pengaduan@satpolpp.jakarta.go.id",
-    address: "DKI Jakarta",
-    response: 2.3,
-    cases: 53,
-  },
-  {
-    name: "Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)",
-    jurisdiction: "Building permits, spatial planning, land affairs, and construction regulations",
-    hotline: "+62 (21) 382-2081",
-    email: "pengaduan@citata.jakarta.go.id",
-    address: "DKI Jakarta",
-    response: 2.6,
-    cases: 37,
-  },
-];
+import {
+  addAgency,
+  updateAgency,
+  deleteAgency,
+  selectAgencies
+} from "../../features/agency/agencySlice";
 
 function Agencies() {
-  const [agencies, setAgencies] = useState(initialAgencies);
+  const dispatch = useDispatch();
+  const agencies = useSelector(selectAgencies);
+
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedAgency, setSelectedAgency] = useState(null);
 
   function handleCreateAgency(newAgency) {
-    setAgencies((prev) => [
-      ...prev,
-      {
-        ...newAgency,
-        cases: 0,
-      }
-    ]);
+    dispatch(addAgency(newAgency));
 
     setIsCreateModalOpen(false);
   }
 
   function handleEditAgency(updatedAgency) {
-    setAgencies((prev) =>
-      prev.map((agency) =>
-        agency === selectedAgency
-          ? {
-              ...agency,
-              ...updatedAgency
-            }
-          : agency
-      )
+    dispatch(
+      updateAgency({
+        id: selectedAgency.id,
+        updatedData: updatedAgency
+      })
     );
+
+    setSelectedAgency(null);
+  }
+
+  function handleDeleteAgency(agencyId) {
+    dispatch(deleteAgency(agencyId));
 
     setSelectedAgency(null);
   }
@@ -146,8 +85,8 @@ function Agencies() {
               <span className="text-right">SETTINGS</span>
             </div>
 
-            {agencies.map((item, index) => (
-              <div key={`${item.name}-${index}`} className="grid grid-cols-1 gap-3 border-b border-(--border-color-gray) px-4 py-4 last:border-b-0 md:grid-cols-[minmax(0,2.5fr)_minmax(130px,1.2fr)_minmax(90px,0.7fr)_minmax(75px,0.6fr)_70px] md:items-center md:gap-4">
+            {agencies.map((item) => (
+              <div key={item.id} className="grid grid-cols-1 gap-3 border-b border-(--border-color-gray) px-4 py-4 last:border-b-0 md:grid-cols-[minmax(0,2.5fr)_minmax(130px,1.2fr)_minmax(90px,0.7fr)_minmax(75px,0.6fr)_70px] md:items-center md:gap-4">
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs font-semibold text-(--font-color-black)">{item.name}</span>
                   <span className="break-all text-xs text-(--font-color-gray-light)">{item.email}</span>
@@ -192,6 +131,7 @@ function Agencies() {
         onClose={() => setSelectedAgency(null)}
         agency={selectedAgency}
         onSave={handleEditAgency}
+        onDelete={handleDeleteAgency}
       />
     </div>
   );

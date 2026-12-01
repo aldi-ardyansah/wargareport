@@ -6,6 +6,7 @@ import Footer from "../../components/Footer";
 function ListComplaint() {
   const reports = useSelector((state) => state.report.reports);
   const currentUser = useSelector((state) => state.auth.currentUser);
+  const agencies = useSelector((state) => state.agency.agencies);
 
   const userReports = reports
     .filter((report) => String(report.userId) === String(currentUser?.id))
@@ -26,6 +27,12 @@ function ListComplaint() {
         return {
           className: "border-(--border-color-gray-light) bg-(--bg-color-body) text-(--font-color-gray)",
           icon: "/icons/i-clock.svg"
+        };
+
+      case "assigned":
+        return {
+          className: "border-(--border-color-blue-light) bg-(--bg-color-blue-light) text-(--font-color-blue)",
+          icon: "/icons/i-user-check.svg"
         };
 
       case "in review":
@@ -91,6 +98,13 @@ function ListComplaint() {
                 {userReports.length > 0 ? (
                   userReports.map((report) => {
                     const statusStyle = getStatusStyle(report.status);
+                    const assignedAgency = agencies.find(
+                      (agency) => String(agency.id) === String(report.agencyId)
+                    );
+                    const agencyName = assignedAgency?.name || report.agency || report.category?.bureau || "-";
+                    const slaTarget = report.slaHours
+                      ? `${report.slaHours}h`
+                      : report.category?.target || "-";
 
                     return (
                       <div key={report.id} className="grid grid-cols-[0.9fr_3.2fr_1.7fr_1fr_1.5fr_0.6fr] items-center gap-3 border-b border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-4 last:border-b-0">
@@ -101,12 +115,12 @@ function ListComplaint() {
                           </Link>
                           <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray-light)">{report.location?.address || "-"}</span>
                         </div>
-                        <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray)">{report.category?.bureau || "-"}</span>
+                        <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray)">{agencyName}</span>
                         <span className={`flex w-fit items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium ${statusStyle.className}`}>
                           <img src={statusStyle.icon} alt="" />
                           {report.status || "Submitted"}
                         </span>
-                        <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs leading-normal text-(--font-color-gray-light)">{report.category?.target || "-"}</span>
+                        <span className="wrap-break-word font-['IBM_Plex_Mono'] text-xs leading-normal text-(--font-color-gray-light)">{slaTarget}</span>
                         <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">{formatDate(report.updatedAt || report.createdAt)}</span>
                       </div>
                     );

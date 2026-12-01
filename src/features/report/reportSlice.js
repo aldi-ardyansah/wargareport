@@ -79,6 +79,16 @@ function getInitialLastSubmittedReportId() {
     : null;
 }
 
+function createActivity(status, note, adminName) {
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+    status,
+    note,
+    actor: adminName || "Administrator",
+    createdAt: new Date().toISOString()
+  };
+}
+
 export const submitReport = createAsyncThunk(
   "report/submitReport",
   async ({ userId }, { getState, rejectWithValue }) => {
@@ -129,6 +139,19 @@ export const submitReport = createAsyncThunk(
         evidence: draft.evidence,
         ...draft.review,
         status: "Submitted",
+        priority: "Standard",
+        agencyId: null,
+        agency: "",
+        officer: null,
+        slaHours: null,
+        dueAt: null,
+        activityHistory: [
+          createActivity(
+            "Submitted",
+            "Report submitted by citizen.",
+            draft.review.reporterName || "Citizen"
+          )
+        ],
         createdAt: now.toISOString(),
         updatedAt: now.toISOString()
       };
@@ -243,6 +266,85 @@ const reportSlice = createSlice({
       state.error = "";
     },
 
+    updateReportRouting: (state, action) => {
+      const {
+        reportId,
+        category,
+        agencyId,
+        agency,
+        officer,
+        priority,
+        slaHours,
+        note,
+        adminName
+      } = action.payload;
+
+      const report = state.reports.find(
+        (item) => item.id === reportId
+      );
+
+      if (!report) return;
+
+      const now = new Date();
+
+      report.category = category;
+      report.agencyId = agencyId;
+      report.agency = agency;
+      report.officer = officer;
+      report.priority = priority;
+      report.slaHours = slaHours;
+      report.dueAt = new Date(
+        now.getTime() + slaHours * 60 * 60 * 1000
+      ).toISOString();
+      report.status = "Assigned";
+      report.updatedAt = now.toISOString();
+
+      if (!Array.isArray(report.activityHistory)) {
+        report.activityHistory = [];
+      }
+
+      report.activityHistory.push(
+        createActivity(
+          "Assigned",
+          note || `Report verified and assigned to ${agency}.`,
+          adminName
+        )
+      );
+
+      saveToStorage(STORAGE_KEY, state.reports);
+    },
+
+    rejectReport: (state, action) => {
+      const { reportId, note, reason, adminName } = action.payload;
+      const rejectionNote = note || reason;
+
+      const report = state.reports.find(
+        (item) => item.id === reportId
+      );
+
+      if (!report) return;
+
+      const now = new Date();
+
+      report.status = "Rejected";
+      report.rejectionReason = rejectionNote;
+      report.updatedAt = now.toISOString();
+
+      if (!Array.isArray(report.activityHistory)) {
+        report.activityHistory = [];
+      }
+
+      report.activityHistory.push(
+        createActivity(
+          "Rejected",
+          rejectionNote,
+          adminName
+        )
+      );
+
+      saveToStorage(STORAGE_KEY, state.reports);
+    },
+
     clearReportError: (state) => {
       state.error = "";
     }
@@ -282,6 +384,8 @@ export const {
   removeEvidence,
   updateReview,
   resetDraft,
+  updateReportRouting,
+  rejectReport,
   clearReportError
 } = reportSlice.actions;
 

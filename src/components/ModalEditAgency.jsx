@@ -1,10 +1,11 @@
-function ModalEditAgency({ isOpen, onClose, agency, onSave }) {
+function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
   function handleSubmit(e) {
     e.preventDefault();
 
     const formData = new FormData(e.target);
 
     const updatedAgency = {
+      ...agency,
       name: formData.get("name"),
       jurisdiction: formData.get("jurisdiction"),
       hotline: formData.get("hotline"),
@@ -14,6 +15,16 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave }) {
     };
 
     onSave(updatedAgency);
+  }
+
+  function handleDelete() {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${agency.name}?`
+    );
+
+    if (!confirmed) return;
+
+    onDelete(agency.id);
   }
 
   if (!isOpen || !agency) return null;
@@ -112,20 +123,29 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave }) {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-2 border-t border-(--border-color-gray) px-4 py-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-(--border-color-gray) px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+              onClick={handleDelete}
+              className="rounded-full border border-(--border-color-red) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-red)"
             >
-              Cancel
+              Delete Agency
             </button>
-            <button
-              type="submit"
-              className="rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) hover:opacity-90"
-            >
-              Save Changes
-            </button>
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) hover:opacity-90"
+              >
+                Save Changes
+              </button>
+            </div>
           </div>
         </form>
       </div>

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { useSelector } from "react-redux";
 import NavGlobal from "../../components/NavGlobal";
 import Footer from "../../components/Footer";
+import { selectAgencies } from "../../features/agency/agencySlice";
 
 function DetailReport() {
   const { id } = useParams();
@@ -10,6 +11,7 @@ function DetailReport() {
   );
 
   const currentUser = useSelector((state) => state.auth.currentUser);
+  const agencies = useSelector(selectAgencies);
 
   const formatDate = (date) => {
     if (!date) return "-";
@@ -44,6 +46,12 @@ function DetailReport() {
         return {
           className: "border-(--border-color-orange-light) bg-(--bg-color-orange-light) text-(--font-color-orange)",
           icon: "/icons/i-search.svg"
+        };
+
+      case "assigned":
+        return {
+          className: "border-(--border-color-green-light) bg-(--bg-color-green-light) text-(--font-color-green)",
+          icon: "/icons/i-check-green.svg"
         };
 
       case "resolved":
@@ -90,6 +98,13 @@ function DetailReport() {
 
   const evidence = report.evidence || [];
 
+  const assignedAgency = agencies.find(
+    (item) => String(item.id) === String(report.agencyId)
+  );
+
+  const agencyName = assignedAgency?.name || report.agency || "-";
+  const assignedOfficer = report.officer?.name || "-";
+
   const pipeline = [
     {
       label: "Submitted",
@@ -97,17 +112,23 @@ function DetailReport() {
     },
     {
       label: "Verified by WargaReport",
-      completed: ["In review", "Resolved"].includes(report.status)
+      completed: ["Assigned", "In review", "Resolved"].includes(report.status)
     },
     {
       label: "Dispatched to Agency",
-      completed: ["In review", "Resolved"].includes(report.status)
+      completed: ["Assigned", "In review", "Resolved"].includes(report.status)
     },
     {
       label: "Fixed & Verified",
       completed: report.status === "Resolved"
     }
   ];
+
+  const activityHistory = Array.isArray(report.activityHistory)
+    ? [...report.activityHistory].sort(
+        (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+      )
+    : [];
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
@@ -205,21 +226,53 @@ function DetailReport() {
                   <p className="text-xs text-(--font-color-gray-light)">Report submission and available status information</p>
                 </div>
                 <div className="flex flex-col pl-2">
-                  <div className="relative flex gap-3 pl-3 before:absolute before:top-0 before:bottom-0 before:left-0 before:w-px before:bg-(--border-color-gray)">
-                    <div className="absolute -left-2.5 top-0 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--border-color-green-light) bg-(--bg-color-white)">
-                      <img className="h-3 w-3" src="/icons/i-user-green.svg" alt="Icon User" />
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <h3 className="text-xs font-semibold text-(--font-color-black)">Report submitted via WargaReport intake</h3>
-                        <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) bg-(--bg-color-body-card) px-2 py-0.5 text-xs font-medium text-(--font-color-gray)">
-                          <img className="h-3 w-3" src="/icons/i-clock.svg" alt="Icon Clock" />Submitted
-                        </span>
+                  {activityHistory.length > 0 ? (
+                    activityHistory.map((activity, index) => (
+                      <div key={activity.id || index} className="relative flex gap-3 border-l border-(--border-color-gray) pb-5 pl-3 last:border-l-transparent last:pb-0">
+                        <div className="absolute -left-2.5 top-0 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--border-color-green-light) bg-(--bg-color-white)">
+                          <img
+                            className="h-3 w-3"
+                            src={activity.status === "Rejected" ? "/icons/i-warning-red.svg" : activity.status === "Submitted" ? "/icons/i-user-green.svg" : "/icons/i-check-green.svg"}
+                            alt=""
+                          />
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <h3 className="text-xs font-semibold text-(--font-color-black)">
+                              {activity.status === "Submitted"
+                                ? "Report submitted via WargaReport intake"
+                                : activity.status === "Assigned"
+                                  ? "Report verified and assigned"
+                                  : activity.status === "Rejected"
+                                    ? "Report rejected"
+                                    : activity.status}
+                            </h3>
+                            <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) bg-(--bg-color-body-card) px-2 py-0.5 text-xs font-medium text-(--font-color-gray)">
+                              {activity.status}
+                            </span>
+                          </div>
+                          <p className="text-xs text-(--font-color-gray-light)">
+                            {activity.actor || "Administrator"}
+                            <span className="font-['IBM_Plex_Mono'] font-normal"> · {formatDate(activity.createdAt)}</span>
+                          </p>
+                          <div className="rounded-lg border border-(--border-color-gray) px-2.5 py-2 text-xs leading-relaxed text-(--font-color-gray)">
+                            {activity.note || "-"}
+                          </div>
+                        </div>
                       </div>
-                      <p className="text-xs text-(--font-color-gray-light)">{reporterName} <span className="font-['IBM_Plex_Mono'] font-normal">· {formatDate(report.createdAt)}</span></p>
-                      <div className="rounded-lg border border-(--border-color-gray) px-2.5 py-2 text-xs leading-relaxed text-(--font-color-gray)">Citizen submitted this report through the WargaReport intake form.</div>
+                    ))
+                  ) : (
+                    <div className="relative flex gap-3 pl-3 before:absolute before:top-0 before:bottom-0 before:left-0 before:w-px before:bg-(--border-color-gray)">
+                      <div className="absolute -left-2.5 top-0 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--border-color-green-light) bg-(--bg-color-white)">
+                        <img className="h-3 w-3" src="/icons/i-user-green.svg" alt="Icon User" />
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                        <h3 className="text-xs font-semibold text-(--font-color-black)">Report submitted via WargaReport intake</h3>
+                        <p className="text-xs text-(--font-color-gray-light)">{reporterName} <span className="font-['IBM_Plex_Mono'] font-normal">· {formatDate(report.createdAt)}</span></p>
+                        <div className="rounded-lg border border-(--border-color-gray) px-2.5 py-2 text-xs leading-relaxed text-(--font-color-gray)">Citizen submitted this report through the WargaReport intake form.</div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -231,11 +284,28 @@ function DetailReport() {
                 </div>
                 <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
                   <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">ASSIGNED AUTHORITY</span>
-                  <p className="text-sm font-semibold leading-relaxed text-(--font-color-black)">{report.category?.bureau || "-"}</p>
+                  <p className="text-sm font-semibold leading-relaxed text-(--font-color-black)">{agencyName}</p>
+                </div>
+                <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
+                  <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">ASSIGNED OFFICER</span>
+                  <p className="text-sm font-semibold leading-relaxed text-(--font-color-black)">{assignedOfficer}</p>
+                </div>
+                <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
+                  <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">PRIORITY</span>
+                  <p className="text-sm font-semibold text-(--font-color-black)">{report.priority || "-"}</p>
+                </div>
+                <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
+                  <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">SLA TARGET</span>
+                  <p className="text-sm font-semibold text-(--font-color-black)">{report.slaHours ? `${report.slaHours} hours` : "-"}</p>
+                  <span className="text-xs text-(--font-color-gray-light)">Due: {formatDate(report.dueAt)}</span>
                 </div>
                 <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
                   <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">CATEGORY</span>
-                  <p className="text-sm font-semibold text-(--font-color-black)">{report.category?.name || "-"}</p>
+                  <p className="text-sm font-semibold text-(--font-color-black)">
+                    {typeof report.category === "object"
+                      ? report.category?.name || report.category?.title || "-"
+                      : report.category || "-"}
+                  </p>
                 </div>
                 <div className="flex flex-col gap-1.5 border-b border-(--border-color-gray) pb-3">
                   <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">LOCATION</span>

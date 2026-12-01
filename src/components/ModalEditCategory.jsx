@@ -1,5 +1,62 @@
-function ModalEditCategory({ isOpen, onClose, category }) {
+import { useState } from "react";
+
+function ModalEditCategory({ isOpen, onClose, onSave, onDelete, category }) {
   if (!isOpen || !category) return null;
+
+  return (
+    <ModalEditCategoryForm
+      key={category.id}
+      category={category}
+      onClose={onClose}
+      onSave={onSave}
+      onDelete={onDelete}
+    />
+  );
+}
+
+function ModalEditCategoryForm({ category, onClose, onSave, onDelete }) {
+  const [formData, setFormData] = useState(() => ({
+    ...category,
+    target: parseInt(category.target, 10) || 48,
+    hint: category.hint || "",
+    icon: category.icon || "General",
+  }));
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (
+      !formData.name.trim() ||
+      !formData.bureau ||
+      !formData.target ||
+      Number(formData.target) <= 0 ||
+      !formData.description.trim()
+    ) {
+      alert("Please complete all required fields.");
+      return;
+    }
+
+    onSave({
+      ...formData,
+      name: formData.name.trim(),
+      description: formData.description.trim(),
+      hint: formData.hint.trim(),
+      target: `${Number(formData.target)}h`,
+    });
+  };
+
+  const handleDelete = () => {
+    onDelete(category.id);
+  };
 
   return (
     <div className="fixed inset-0 z-2000 flex justify-end bg-black/50">
@@ -12,15 +69,15 @@ function ModalEditCategory({ isOpen, onClose, category }) {
           <button type="button" onClick={onClose} className="text-xl text-(--font-color-gray)">×</button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5">
+        <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5">
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CATEGORY NAME</label>
-            <input type="text" defaultValue={category.name} className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+            <input name="name" type="text" value={formData.name} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
           </div>
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">RESPONSIBLE AGENCY</label>
-            <select defaultValue={category.bureau} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+            <select name="bureau" value={formData.bureau} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
               <option value="Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)">Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)</option>
               <option value="Perumda PAM JAYA (Clean Drinking Water)">Perumda PAM JAYA (Clean Drinking Water)</option>
               <option value="Dinas Perhubungan DKI Jakarta (PJU & Traffic)">Dinas Perhubungan DKI Jakarta (PJU & Traffic)</option>
@@ -34,11 +91,11 @@ function ModalEditCategory({ isOpen, onClose, category }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">SLA WINDOW (HOURS)</label>
-              <input type="number" defaultValue={parseInt(category.target)} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+              <input name="target" type="number" min="1" value={formData.target} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
             </div>
             <div className="flex flex-col gap-1">
               <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">ICON</label>
-              <select defaultValue={category.icon || "General"} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+              <select name="icon" value={formData.icon} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
                 <option>General</option>
                 <option>Warning</option>
                 <option>Roads</option>
@@ -53,19 +110,22 @@ function ModalEditCategory({ isOpen, onClose, category }) {
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CITIZEN-FACING LABEL</label>
-            <input type="text" defaultValue={category.description} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+            <input name="description" type="text" value={formData.description} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
           </div>
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CITIZEN HINT</label>
-            <textarea rows="4" defaultValue={category.hint || ""} placeholder="Short examples shown on the filing wizard" className="w-full resize-none rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3 text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)" />
+            <textarea name="hint" rows="4" value={formData.hint} onChange={handleChange} placeholder="Short examples shown on the filing wizard" className="w-full resize-none rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3 text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)" />
           </div>
 
-          <div className="mt-auto flex flex-col-reverse items-stretch gap-2 border-t border-(--border-color-gray) pt-4 sm:flex-row sm:items-center sm:justify-end">
-            <button type="button" onClick={onClose} className="w-full rounded-full border border-(--border-color-gray) px-4 py-2 text-xs font-semibold text-(--font-color-black) sm:w-auto">Cancel</button>
-            <button type="button" className="w-full rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) sm:w-auto">Save Changes</button>
+          <div className="mt-auto flex flex-col gap-2 border-t border-(--border-color-gray) pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <button type="button" onClick={handleDelete} className="w-full rounded-full border border-(--border-color-red) px-4 py-2 text-xs font-semibold text-(--font-color-red) sm:w-auto">Delete Category</button>
+            <div className="flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
+              <button type="button" onClick={onClose} className="w-full rounded-full border border-(--border-color-gray) px-4 py-2 text-xs font-semibold text-(--font-color-black) sm:w-auto">Cancel</button>
+              <button type="submit" className="w-full rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) sm:w-auto">Save Changes</button>
+            </div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );
