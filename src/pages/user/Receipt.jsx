@@ -64,9 +64,47 @@ export default function Receipt() {
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
+      <style>
+        {`
+          @media print {
+            body * {
+              visibility: hidden;
+            }
+
+            #receipt-ticket,
+            #receipt-ticket * {
+              visibility: visible;
+            }
+
+            #receipt-ticket {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              margin: 0;
+              border: none;
+              box-shadow: none;
+              background: white;
+              color: black;
+            }
+
+            #receipt-ticket .print-hidden {
+              display: none !important;
+            }
+
+            @page {
+              margin: 15mm;
+            }
+          }
+        `}
+      </style>
+
       <NavLogin />
       <main className="mx-auto w-[90%] px-4 pt-25 md:px-9">
-        <div className="w-full rounded-2xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-4 sm:p-5 md:w-[60%] md:p-7.5">
+        <div
+          id="receipt-ticket"
+          className="w-full rounded-2xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-4 sm:p-5 md:w-[60%] md:p-7.5"
+        >
           <div className="border-b border-(--border-color-gray-light) pb-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 rounded-full border border-(--border-color-gray-light) bg-(--bg-color-body) px-4 py-2 text-sm font-medium text-(--font-color-gray)">
@@ -88,7 +126,7 @@ export default function Receipt() {
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy report reference"
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--border-color-gray-light) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)"
+                className="print-hidden flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--border-color-gray-light) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)"
               >
                 <img src="/icons/i-copy.svg" alt="Icon Copy" />
               </button>
@@ -126,7 +164,7 @@ export default function Receipt() {
               </li>
             </ol>
           </div>
-          <div className="flex flex-wrap items-center gap-3 pt-4">
+          <div className="print-hidden flex flex-wrap items-center gap-3 pt-4">
             <Link
               to="/track"
               className="flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
