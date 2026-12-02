@@ -1,11 +1,11 @@
 import { Link } from "react-router";
-import NavGlobal from "../../components/NavGlobal";
+import NavPublic from "../../components/NavPublic";
 import Footer from "../../components/Footer";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
-      <NavGlobal />
+      <NavPublic />
       <main className="mx-auto mt-10 w-[90%] px-4 md:px-9">
         <div className="flex flex-col gap-3 pt-15 lg:flex-col">
           <h1 className="mt-4 font-['Fraunces'] text-3xl font-semibold text-(--font-color-black) sm:text-4xl">Page Not Found</h1>

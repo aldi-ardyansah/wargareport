@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
-import NavGlobal from "../../components/NavGlobal";
+import NavPublic from "../../components/NavPublic";
 import Footer from "../../components/Footer";
 
 function LiveFeed() {
@@ -124,7 +124,7 @@ function LiveFeed() {
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
-      <NavGlobal />
+      <NavPublic />
       <main className="mx-auto mt-10 w-[90%] px-4 md:px-9">
         <div className="flex flex-col gap-6 pt-10 md:pt-12">
           <div className="flex flex-col gap-3">

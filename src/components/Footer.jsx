@@ -21,15 +21,15 @@ function Footer() {
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-widest text-(--font-color-green) lg:text-[11px]">AGENCIES</div>
           <div className="flex flex-col gap-2.5">
-            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">Participating bureaus</Link>
-            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">Officer triage queue</Link>
-            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">SLA benchmarks</Link>
+            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="/admin/agencies">Participating bureaus</Link>
+            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="/admin/escalation-desk">Officer triage queue</Link>
+            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="/admin/sla-benchmark">SLA benchmarks</Link>
           </div>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-widest text-(--font-color-green) lg:text-[11px]">CIVIC TRUST</div>
           <div className="flex flex-col gap-2.5">
-            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">Help & FAQs</Link>
+            <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="/help">Help & FAQs</Link>
             <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">Evidence guidelines</Link>
             <Link className="font-['Public_Sans'] text-sm text-(--font-color-gray)" to="#">PII & redaction policy</Link>
           </div>

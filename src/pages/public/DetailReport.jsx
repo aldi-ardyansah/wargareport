@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { useSelector } from "react-redux";
-import NavGlobal from "../../components/NavGlobal";
+import NavPublic from "../../components/NavPublic";
 import Footer from "../../components/Footer";
 import { selectAgencies } from "../../features/agency/agencySlice";
 
@@ -77,7 +77,7 @@ function DetailReport() {
   if (!id || !report) {
     return (
       <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
-        <NavGlobal />
+        <NavPublic />
         <main className="mx-auto flex min-h-150 w-[90%] flex-col items-center justify-center gap-3 px-4 pt-20 text-center md:px-9">
           <h1 className="font-['Fraunces'] text-3xl font-semibold text-(--font-color-black)">Report not found</h1>
           <p className="text-sm text-(--font-color-gray)">The report you are looking for does not exist or may have been removed.</p>
@@ -132,7 +132,7 @@ function DetailReport() {
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
-      <NavGlobal />
+      <NavPublic />
       <main className="mx-auto mt-5 w-[90%] px-4 md:px-9">
         <div className="flex flex-col gap-5 pt-20">
           <div className="flex items-center justify-between gap-3">

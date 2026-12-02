@@ -7,7 +7,7 @@ import ModalRegister from "./ModalRegister";
 import NavUser from "./NavUser";
 import NavAdmin from "./NavAdmin";
 
-function NavGlobal() {
+function NavPublic() {
   const [activeModal, setActiveModal] = useState(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { currentUser, justLoggedOut } = useSelector((state) => state.auth);
@@ -31,6 +31,18 @@ function NavGlobal() {
     }
   }
 
+  const isActive = (path) => {
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+  };
+
+  const getLinkClass = (path) => {
+    return `rounded-full px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
+      isActive(path)
+        ? "bg-(--bg-color-green) text-(--font-color-white)"
+        : "text-(--font-color-gray) hover:bg-(--bg-color-green-light)"
+    }`;
+  };
+
   if (currentUser?.role === "user") {
     return <NavUser />;
   }
@@ -51,17 +63,17 @@ function NavGlobal() {
             <img src="/icons/i-hamburger.svg" alt="Icon Hamburger" />
           </button>
         </div>
-        <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-4 lg:flex lg:w-auto lg:gap-8`}>
-          <Link className="font-['Public_Sans'] text-xs font-medium text-(--font-color-gray) sm:text-sm" to="/live-feed" onClick={() => setIsMenuOpen(false)}>Live Feed</Link>
-          <Link className="font-['Public_Sans'] text-xs font-medium text-(--font-color-gray) sm:text-sm" to="/track" onClick={() => setIsMenuOpen(false)}>Track</Link>
-          <Link className="font-['Public_Sans'] text-xs font-medium text-(--font-color-gray) sm:text-sm" to="/help" onClick={() => setIsMenuOpen(false)}>How it works</Link>
+        <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-4 lg:flex lg:w-auto lg:gap-3`}>
+          <Link className={getLinkClass("/live-feed")} to="/live-feed" onClick={() => setIsMenuOpen(false)}>Live Feed</Link>
+          <Link className={getLinkClass("/track")} to="/track" onClick={() => setIsMenuOpen(false)}>Track</Link>
+          <Link className={getLinkClass("/help")} to="/help" onClick={() => setIsMenuOpen(false)}>How it works</Link>
         </div>
         <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-3 lg:flex lg:w-auto`}>
           <>
-            <button type="button" onClick={() => { setActiveModal("login"); setIsMenuOpen(false); }} className="flex items-center gap-2 rounded-full border border-none px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-gray)">
+            <button type="button" onClick={() => { setActiveModal("login"); setIsMenuOpen(false); }} className="flex items-center gap-2 rounded-full border border-none px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-gray) transition-colors hover:bg-(--bg-color-green-light)">
               <img src="/icons/i-log-in.svg" alt="Icon Login" />Sign In
             </button>
-            <Link to="/user/topic" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-white)">
+            <Link to="/user/topic" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 rounded-full border border-(--border-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold transition-colors ${isActive("/user/topic") ? "bg-(--bg-color-green) text-(--font-color-white)" : "bg-(--bg-color-green) text-(--font-color-white) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"}`}>
               <img src="/icons/i-plus.svg" alt="Icon Plus" />Report
             </Link>
           </>
@@ -83,4 +95,4 @@ function NavGlobal() {
   )
 }
 
-export default NavGlobal;
+export default NavPublic;

@@ -2,12 +2,12 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
-import Landing from "./pages/global/Landing";
-import LiveFeed from "./pages/global/LiveFeed";
-import Track from "./pages/global/Track";
-import Help from "./pages/global/Help";
-import DetailReport from "./pages/global/DetailReport";
-import NotFound from "./pages/global/NotFound";
+import Landing from "./pages/public/Landing";
+import LiveFeed from "./pages/public/LiveFeed";
+import Track from "./pages/public/Track";
+import Help from "./pages/public/Help";
+import DetailReport from "./pages/public/DetailReport";
+import NotFound from "./pages/public/NotFound";
 
 import Topic from "./pages/user/Topic";
 import Location from "./pages/user/Location";
