@@ -36,10 +36,10 @@ function NavPublic() {
   };
 
   const getLinkClass = (path) => {
-    return `rounded-full px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
+    return `rounded-full border border-transparent px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
       isActive(path)
-        ? "bg-(--bg-color-green) text-(--font-color-white)"
-        : "text-(--font-color-gray) hover:bg-(--bg-color-green-light)"
+        ? "border-(--border-color-green) bg-(--bg-color-green) text-(--font-color-white)"
+        : "text-(--font-color-gray) hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
     }`;
   };
 
@@ -57,24 +57,68 @@ function NavPublic() {
         <div className="flex w-full items-center justify-between lg:w-auto">
           <div className="flex items-center gap-2">
             <img src="/icons/logo.svg" alt="Logo" />
-            <Link className="font-['Fraunces'] text-lg font-bold text-(--font-color-black)" to="/">WargaReport</Link>
+            <Link
+              className="font-['Fraunces'] text-lg font-bold text-(--font-color-black)"
+              to="/"
+            >
+              WargaReport
+            </Link>
           </div>
-          <button type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="cursor-pointer transition-colors hover:opacity-70 lg:hidden"
+          >
             <img src="/icons/i-hamburger.svg" alt="Icon Hamburger" />
           </button>
         </div>
         <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-4 lg:flex lg:w-auto lg:gap-3`}>
-          <Link className={getLinkClass("/live-feed")} to="/live-feed" onClick={() => setIsMenuOpen(false)}>Live Feed</Link>
-          <Link className={getLinkClass("/track")} to="/track" onClick={() => setIsMenuOpen(false)}>Track</Link>
-          <Link className={getLinkClass("/help")} to="/help" onClick={() => setIsMenuOpen(false)}>How it works</Link>
+          <Link
+            className={getLinkClass("/live-feed")}
+            to="/live-feed"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Live Feed
+          </Link>
+          <Link
+            className={getLinkClass("/track")}
+            to="/track"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Track
+          </Link>
+          <Link
+            className={getLinkClass("/help")}
+            to="/help"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            How it works
+          </Link>
         </div>
         <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-3 lg:flex lg:w-auto`}>
           <>
-            <button type="button" onClick={() => { setActiveModal("login"); setIsMenuOpen(false); }} className="flex items-center gap-2 rounded-full border border-none px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-gray) transition-colors hover:bg-(--bg-color-green-light)">
-              <img src="/icons/i-log-in.svg" alt="Icon Login" />Sign In
+            <button
+              type="button"
+              onClick={() => {
+                setActiveModal("login");
+                setIsMenuOpen(false);
+              }}
+              className="flex cursor-pointer items-center gap-2 rounded-full border border-transparent px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+            >
+              <img src="/icons/i-log-in.svg" alt="Icon Login" />
+              Sign In
             </button>
-            <Link to="/user/topic" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 rounded-full border border-(--border-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold transition-colors ${isActive("/user/topic") ? "bg-(--bg-color-green) text-(--font-color-white)" : "bg-(--bg-color-green) text-(--font-color-white) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"}`}>
-              <img src="/icons/i-plus.svg" alt="Icon Plus" />Report
+            <Link
+              to="/user/topic"
+              onClick={() => setIsMenuOpen(false)}
+              className={`flex items-center gap-2 rounded-full border border-(--border-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold transition-colors ${
+                isActive("/user/topic")
+                  ? "bg-(--bg-color-green) text-(--font-color-white)"
+                  : "bg-(--bg-color-green) text-(--font-color-white) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+              }`}
+            >
+              <img src="/icons/i-plus.svg" alt="Icon Plus" />
+              Report
             </Link>
           </>
         </div>
@@ -92,7 +136,7 @@ function NavPublic() {
         onSwitchToLogin={() => setActiveModal("login")}
       />
     </header>
-  )
+  );
 }
 
 export default NavPublic;

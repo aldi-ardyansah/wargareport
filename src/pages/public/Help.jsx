@@ -124,11 +124,11 @@ export default function Help() {
             <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-wider text-(--font-color-gray-light)">FREQUENTLY ASKED QUESTIONS</span>
             <div className="mt-4 flex flex-col gap-2 md:mt-6">
               {faqs.map((faq, index) => (
-                <details key={index} open={index === 0} className="group rounded-2xl border border-(--border-color-gray) bg-(--bg-color-white) open:bg-(--bg-color-card)">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4 [&::-webkit-details-marker]:hidden">
+                <details key={index} open={index === 0} className="group rounded-2xl border border-(--border-color-gray) bg-(--bg-color-white) transition-colors open:bg-(--bg-color-card)">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-3 transition-colors hover:bg-(--bg-color-green-light) sm:gap-4 sm:p-4 [&::-webkit-details-marker]:hidden">
                     <div className="flex min-w-0 flex-col gap-2">
                       <span className="font-['IBM_Plex_Mono'] text-[11px] font-semibold text-(--font-color-green)">{faq.category}</span>
-                      <span className="text-sm font-medium text-(--font-color-black)">{faq.question}</span>
+                      <span className="text-sm font-medium text-(--font-color-black) transition-colors group-hover:text-(--font-color-green)">{faq.question}</span>
                     </div>
                     <img className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" src="/icons/i-chevron-up.svg" alt="" />
                   </summary>
@@ -164,8 +164,8 @@ export default function Help() {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-(--font-color-gray)">WargaReport is for non-urgent municipal infrastructure. If there is an active fire, medical crisis, or immediate hazard to life:</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href="tel:112" className="rounded-full border border-(--border-color-red-light) bg-(--bg-color-white) px-3 py-1 font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-red)">Call 112 (National Emergency)</a>
-                <a href="tel:113" className="rounded-full border border-(--border-color-red-light) bg-(--bg-color-white) px-3 py-1 font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-red)">Call 113 (Fire Dispatch)</a>
+                <a href="tel:112" className="rounded-full border border-(--border-color-red-light) bg-(--bg-color-white) px-3 py-1 font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-red) transition-colors hover:bg-(--bg-color-red-light)">Call 112 (National Emergency)</a>
+                <a href="tel:113" className="rounded-full border border-(--border-color-red-light) bg-(--bg-color-white) px-3 py-1 font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-red) transition-colors hover:bg-(--bg-color-red-light)">Call 113 (Fire Dispatch)</a>
               </div>
             </div>
           </aside>

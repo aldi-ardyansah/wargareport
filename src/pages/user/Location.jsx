@@ -61,7 +61,7 @@ function Location() {
               </span>
               <p className="font-['Public_Sans'] mt-2 text-xs leading-[1.7] text-(--font-color-gray-light)">Our verification desk checks each report and routes it to the municipal agency (Bina Marga, PAM JAYA, Dishub, DLH, Satpol PP, Citata). Resolution timestamps are tracked publicly.</p>
             </div>
-            <Link to="/live-feed" className="font-['Public_Sans'] mt-3 block text-sm font-semibold text-(--font-color-green)">Cancel and return to feed</Link>
+            <Link to="/live-feed" className="font-['Public_Sans'] mt-3 block text-sm font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)">Cancel and return to feed</Link>
           </div>
           <div className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) p-5 lg:w-3/4 md:p-8">
             <div className="flex flex-col gap-2 border-b border-(--border-color-gray) pb-6">
@@ -71,13 +71,13 @@ function Location() {
             </div>
             <div className="flex flex-col gap-4 py-6">
               <label className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[1px] text-(--font-color-gray)">KELURAHAN / KECAMATAN & WILAYAH</label>
-              <select value={locationData.district} onChange={(event) => handleLocationChange("district", event.target.value)} className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+              <select value={locationData.district} onChange={(event) => handleLocationChange("district", event.target.value)} className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none transition-colors hover:border-(--border-color-green) focus:border-(--border-color-green)">
                 <option value="Coblong" className="font-['Public_Sans']">Coblong</option>
               </select>
               <span className="font-['IBM_Plex_Mono'] mt-2 text-xs font-medium tracking-[1px] text-(--font-color-gray)">COMMON AREAS IN COBLONG · KOTA BANDUNG</span>
               <div className="flex flex-wrap gap-2">
                 {locations.map((location) => (
-                  <label key={location} className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 font-['Public_Sans'] text-xs text-(--font-color-gray) transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light) has-checked:text-(--font-color-green)">
+                  <label key={location} className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 font-['Public_Sans'] text-xs text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light) has-checked:text-(--font-color-green)">
                     <input className="hidden" type="radio" name="location-chip" value={location} checked={locationData.place === location} onChange={() => {
                       dispatch(updateLocation({ place: location, address: location }));
                     }} />
@@ -86,7 +86,7 @@ function Location() {
                 ))}
               </div>
               <label className="font-['IBM_Plex_Mono'] mt-3 text-xs font-medium tracking-[1px] text-(--font-color-gray)">STREET ADDRESS, RT/RW, OR LANDMARK *</label>
-              <input className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none focus:border-(--border-color-green)" type="text" value={locationData.address} onChange={(event) => handleLocationChange("address", event.target.value)} placeholder="Enter street address, RT/RW, or landmark" />
+              <input className="w-full rounded-lg border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-3 font-['Public_Sans'] text-sm text-(--font-color-black) outline-none transition-colors hover:border-(--border-color-green) focus:border-(--border-color-green)" type="text" value={locationData.address} onChange={(event) => handleLocationChange("address", event.target.value)} placeholder="Enter street address, RT/RW, or landmark" />
               <div className="flex flex-wrap items-center gap-3 rounded-lg bg-(--bg-color-gray) px-4 py-3">
                 <img src="/icons/i-map-pin.svg" alt="" />
                 <span className="font-['Public_Sans'] text-xs font-medium text-(--font-color-green)">Coordinates auto-pinned</span>
@@ -94,10 +94,10 @@ function Location() {
               </div>
             </div>
             <div className="flex flex-col justify-between gap-3 border-t border-(--border-color-gray) pt-5 sm:flex-row">
-              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full border border-(--border-color-gray) px-5 py-3 text-sm font-medium text-(--font-color-gray)" to="/user/topic">
+              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full border border-(--border-color-gray) px-5 py-3 text-sm font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)" to="/user/topic">
                 <img src="/icons/i-arrow-left.svg" alt="Icon Arrow Left" />Back
               </Link>
-              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white)" to="/user/proof" onClick={handleContinue}>
+              <Link className="font-['Public_Sans'] flex items-center justify-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)" to="/user/proof" onClick={handleContinue}>
                 Continue<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
               </Link>
             </div>

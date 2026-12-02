@@ -26,21 +26,11 @@ function NavUser() {
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
-  const myReportPaths = [
-    "/user/list-complaint",
-    "/user/profile",
-    "/user/notification-settings",
-    "/user/data-export",
-    "/user/security"
-  ];
-
-  const isMyReportActive = myReportPaths.some((path) => isActive(path));
-
   const getLinkClass = (path) => {
-    return `rounded-full px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
+    return `rounded-full border border-transparent px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
       isActive(path)
-        ? "bg-(--bg-color-green) text-(--font-color-white)"
-        : "text-(--font-color-gray) hover:bg-(--bg-color-green-light)"
+        ? "border-(--border-color-green) bg-(--bg-color-green) text-(--font-color-white)"
+        : "text-(--font-color-gray) hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
     }`;
   };
 
@@ -60,19 +50,19 @@ function NavUser() {
           <Link className={getLinkClass("/live-feed")} to="/live-feed" onClick={() => setIsMenuOpen(false)}>Live Feed</Link>
           <Link className={getLinkClass("/track")} to="/track" onClick={() => setIsMenuOpen(false)}>Track</Link>
           <Link className={getLinkClass("/help")} to="/help" onClick={() => setIsMenuOpen(false)}>How it works</Link>
-          <Link className={`rounded-full px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
-            isMyReportActive
-              ? "bg-(--bg-color-green) text-(--font-color-white)"
-              : "text-(--font-color-gray) hover:bg-(--bg-color-green-light)"
+          <Link className={`rounded-full border border-transparent px-3 py-2 font-['Public_Sans'] text-xs font-medium transition-colors sm:text-sm ${
+            ["/user/list-complaint", "/user/profile", "/user/notification-settings", "/user/data-export", "/user/security"].some((path) => isActive(path))
+              ? "border-(--border-color-green) bg-(--bg-color-green) text-(--font-color-white)"
+              : "text-(--font-color-gray) hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
           }`} to="/user/list-complaint" onClick={() => setIsMenuOpen(false)}>My Reports</Link>
         </div>
         <div className={`${isMenuOpen ? "flex" : "hidden"} w-full flex-row flex-wrap items-center justify-center gap-4 lg:flex lg:w-auto`}>
-          <Link to="/user/notification" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-center rounded-full p-2 transition-colors hover:bg-(--bg-color-green-light)">
+          <Link to="/user/notification" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-center rounded-full border border-transparent p-2 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)">
             <img src="/icons/i-notifications.svg" alt="Icon Notifications" />
           </Link>
           <div className="group relative">
-            <span className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) px-2 py-1 transition-colors hover:bg-(--bg-color-green-light)">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-(--bg-color-green) bg-(--bg-color-green-light) font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-green)">
+            <span className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) px-2 py-1 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)">
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-(--border-color-green) bg-(--bg-color-green-light) font-['IBM_Plex_Mono'] text-xs font-medium text-(--font-color-green)">
                 {currentUser?.profileImage ? (
                   <img
                     src={currentUser.profileImage}
@@ -94,15 +84,24 @@ function NavUser() {
                 <span className="font-['Public_Sans'] text-sm font-semibold text-(--font-color-black)">{currentUser?.name}</span>
                 <span className="font-['IBM_Plex_Mono'] text-[10px] text-(--font-color-gray)">{currentUser?.email}</span>
               </div>
-              <Link to="/user/list-complaint" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 border-b border-(--border-color-gray) px-4 py-3 font-['Public_Sans'] text-xs transition-colors ${isMyReportActive ? "bg-(--bg-color-green) text-(--font-color-white)" : "text-(--font-color-gray) hover:bg-(--bg-color-green-light)"}`}>
+              <Link to="/user/list-complaint" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 border-b border-(--border-color-gray) px-4 py-3 font-['Public_Sans'] text-xs transition-colors ${["/user/list-complaint", "/user/profile", "/user/notification-settings", "/user/data-export", "/user/security"].some((path) => isActive(path)) ? "bg-(--bg-color-green) text-(--font-color-white)" : "text-(--font-color-gray) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"}`}>
                 <img src="/icons/i-user.svg" alt="" />My Filed Reports
               </Link>
-              <button type="button" onClick={handleLogout} className="flex w-full items-center gap-2 px-4 py-3 text-left font-['Public_Sans'] text-xs text-(--font-color-red) transition-colors hover:bg-(--bg-color-light-red)">
-                <img src="/icons/i-log-out.svg" alt="" />Sign Out
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex w-full cursor-pointer items-center gap-2 rounded-b-xl border border-transparent px-4 py-3 text-left font-['Public_Sans'] text-xs text-(--font-color-red) transition-colors hover:bg-(--bg-color-red-light)"
+              >
+                <img src="/icons/i-log-out.svg" alt="" />
+                Sign Out
               </button>
             </div>
           </div>
-          <Link className={`flex items-center gap-2 rounded-full px-4 py-2 font-['Public_Sans'] text-xs font-semibold transition-colors ${isActive("/user/topic") ? "bg-(--bg-color-green) text-(--font-color-white)" : "bg-(--bg-color-green) text-(--font-color-white) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"}`} to="/user/topic" onClick={() => setIsMenuOpen(false)}>
+          <Link className={`flex items-center gap-2 rounded-full border border-(--border-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold transition-colors ${
+            isActive("/user/topic")
+              ? "bg-(--bg-color-green) text-(--font-color-white)"
+              : "bg-(--bg-color-green) text-(--font-color-white) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          }`} to="/user/topic" onClick={() => setIsMenuOpen(false)}>
             <img src="/icons/i-plus.svg" alt="Icon Plus" />Report an Issue
           </Link>
         </div>

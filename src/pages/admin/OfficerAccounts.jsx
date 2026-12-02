@@ -10,6 +10,7 @@ import {
   selectOfficers,
   toggleOfficerStatus
 } from "../../features/officer/officerSlice";
+import { selectReports } from "../../features/report/reportSlice";
 
 const generatePassword = () => {
   const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -37,6 +38,12 @@ const generatePassword = () => {
 function OfficerAccounts() {
   const dispatch = useDispatch();
   const officers = useSelector(selectOfficers);
+  const reports = useSelector(selectReports);
+
+  const pendingReports = reports.filter(
+    (report) =>
+      report.status === "Submitted" || report.status === "In review"
+  );
 
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [createdOfficer, setCreatedOfficer] = useState(null);
@@ -111,15 +118,18 @@ function OfficerAccounts() {
         )}
 
         <div className="flex flex-wrap items-center gap-2 border-b border-(--border-color-gray) pb-3">
-          <Link to="/admin/escalation-desk" className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/escalation-desk"
+            className="flex items-center gap-2 rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             Escalation Desk
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-(--bg-color-green)/10 font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">1</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-(--bg-color-green)/10 font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">{pendingReports.length}</span>
           </Link>
-          <Link to="/admin/sla-benchmark" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">SLA Benchmarks</Link>
-          <Link to="/admin/categories" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">Categories</Link>
-          <Link to="/admin/agencies" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">Agencies</Link>
+          <Link to="/admin/sla-benchmark" className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">SLA Benchmarks</Link>
+          <Link to="/admin/categories" className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">Categories</Link>
+          <Link to="/admin/agencies" className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">Agencies</Link>
           <Link to="/admin/officer-accounts" className="rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white)">Officer Accounts</Link>
-          <Link to="/admin/moderation" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">Moderation</Link>
+          <Link to="/admin/moderation" className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">Moderation</Link>
         </div>
 
         <section className="mt-8 flex min-h-72 flex-col gap-6">
@@ -134,7 +144,7 @@ function OfficerAccounts() {
                 setSuccessMessage("");
                 setIsCreateModalOpen(true);
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) sm:w-fit"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:w-fit"
             >
               <img src="/icons/i-plus.svg" alt="Icon Plus" />
               Add officer account
@@ -177,10 +187,10 @@ function OfficerAccounts() {
                   <button
                     type="button"
                     onClick={() => handleToggleOfficerStatus(officer)}
-                    className={`rounded-full border px-2 py-1 font-['IBM_Plex_Mono'] text-xs ${
+                    className={`cursor-pointer rounded-full border px-2 py-1 font-['IBM_Plex_Mono'] text-xs transition-colors ${
                       officer.status === "Active"
-                        ? "border-(--border-color-green) bg-(--bg-color-green)/10 text-(--font-color-green)"
-                        : "border-red-300 bg-red-50 text-red-700"
+                        ? "border-(--border-color-green) bg-(--bg-color-green)/10 text-(--font-color-green) hover:bg-(--bg-color-green-light)"
+                        : "border-red-300 bg-red-50 text-red-700 hover:border-red-400 hover:bg-red-100"
                     }`}
                   >
                     {officer.status.toUpperCase()}

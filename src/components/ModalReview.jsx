@@ -153,7 +153,7 @@ function ModalReview({ isOpen, onClose, report }) {
           <button
             type="button"
             onClick={onClose}
-            className="ml-3 shrink-0 text-lg text-(--font-color-gray) hover:text-(--font-color-black)"
+            className="ml-3 shrink-0 cursor-pointer text-lg text-(--font-color-gray) transition-colors hover:text-(--font-color-black)"
             aria-label="Close modal"
           >
             &times;
@@ -190,7 +190,7 @@ function ModalReview({ isOpen, onClose, report }) {
 
                 <a
                   href={`/detail-report/${report.id}`}
-                  className="font-['Public_Sans'] text-xs font-semibold text-(--font-color-green) hover:underline"
+                  className="font-['Public_Sans'] text-xs font-semibold text-(--font-color-green) transition-colors hover:underline"
                 >
                   Open full case record →
                 </a>
@@ -213,7 +213,7 @@ function ModalReview({ isOpen, onClose, report }) {
                       href={file.data || file.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between gap-3 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                     >
                       <span className="min-w-0 truncate font-['Public_Sans']">
                         {file.name || `Evidence ${index + 1}`}
@@ -234,7 +234,7 @@ function ModalReview({ isOpen, onClose, report }) {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 >
                   <option value="">Select category</option>
                   {categories.map((item) => (
@@ -253,7 +253,7 @@ function ModalReview({ isOpen, onClose, report }) {
                 <select
                   value={agency}
                   onChange={(e) => handleAgencyChange(e.target.value)}
-                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 >
                   <option value="">Select agency</option>
                   {agencyList.map((item) => (
@@ -273,7 +273,7 @@ function ModalReview({ isOpen, onClose, report }) {
                   value={officer}
                   onChange={(e) => setOfficer(e.target.value)}
                   disabled={!agency}
-                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green) disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green) disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">
                     {agency ? "Select officer" : "Select an agency first"}
@@ -301,7 +301,7 @@ function ModalReview({ isOpen, onClose, report }) {
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value)}
-                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                   >
                     <option value="Standard">Standard</option>
                     <option value="High">High</option>
@@ -317,7 +317,7 @@ function ModalReview({ isOpen, onClose, report }) {
                   <select
                     value={slaHours}
                     onChange={(e) => setSlaHours(Number(e.target.value))}
-                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                    className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                   >
                     <option value={24}>24</option>
                     <option value={36}>36</option>
@@ -338,7 +338,7 @@ function ModalReview({ isOpen, onClose, report }) {
                   onChange={(e) => setNote(e.target.value)}
                   rows={3}
                   placeholder="Evidence check, priority override, or reason for rejection..."
-                  className="w-full resize-none rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)"
+                  className="w-full resize-none rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2.5 font-['Public_Sans'] text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) transition-colors focus:border-(--border-color-green)"
                 />
 
                 <span className="font-['Public_Sans'] text-[10px] text-(--font-color-gray-light)">
@@ -367,7 +367,7 @@ function ModalReview({ isOpen, onClose, report }) {
                     onChange={(e) => setRejectionReason(e.target.value)}
                     rows={3}
                     placeholder="Enter rejection reason..."
-                    className="w-full resize-none rounded-xl border border-red-200 bg-white px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none"
+                    className="w-full resize-none rounded-xl border border-red-200 bg-white px-3 py-2.5 font-['Public_Sans'] text-xs text-(--font-color-black) outline-none transition-colors focus:border-red-400"
                   />
 
                   <div className="flex justify-end gap-2">
@@ -378,7 +378,7 @@ function ModalReview({ isOpen, onClose, report }) {
                         setRejectionReason("");
                         setError("");
                       }}
-                      className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                      className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                     >
                       Cancel
                     </button>
@@ -386,7 +386,7 @@ function ModalReview({ isOpen, onClose, report }) {
                     <button
                       type="button"
                       onClick={handleReject}
-                      className="rounded-full bg-red-700 px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white hover:bg-red-800"
+                      className="cursor-pointer rounded-full border border-red-700 bg-red-700 px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white transition-colors hover:border-red-800 hover:bg-red-800"
                     >
                       Confirm rejection
                     </button>
@@ -401,7 +401,7 @@ function ModalReview({ isOpen, onClose, report }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 font-['Public_Sans'] text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
               >
                 Cancel
               </button>
@@ -412,7 +412,7 @@ function ModalReview({ isOpen, onClose, report }) {
                   setIsRejecting(true);
                   setError("");
                 }}
-                className="rounded-full bg-red-700 px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white hover:bg-red-800"
+                className="cursor-pointer font rounded-full border border-(--border-color-red) bg-(--bg-color-red) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white transition-colors hover:bg-(--bg-color-red-light) hover:text-(--font-color-red)"
               >
                 Reject report
               </button>
@@ -420,7 +420,7 @@ function ModalReview({ isOpen, onClose, report }) {
               <button
                 type="button"
                 onClick={handleVerify}
-                className="rounded-full bg-(--bg-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-white) hover:opacity-90"
+                className="cursor-pointer rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
               >
                 Verify & route
               </button>

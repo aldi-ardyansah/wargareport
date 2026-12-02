@@ -51,13 +51,13 @@ function ModalRegister({ isOpen = false, onClose = () => { }, onSwitchToLogin = 
             <h2 className="font-['Fraunces'] text-xl font-semibold text-(--font-color-black)">Register Citizen Account</h2>
             <p className="mt-1 font-['Public_Sans'] text-sm text-(--font-color-gray)">Create an account to lodge a complaint or upvote issues.</p>
           </div>
-          <button type="button" onClick={onClose} className="shrink-0">
+          <button type="button" onClick={onClose} className="shrink-0 rounded-full p-1 transition-colors hover:bg-(--bg-color-green-light)">
             <img src="/icons/i-close.svg" alt="Icon Close" />
           </button>
         </div>
         <div className="bg-(--bg-color-white) p-4">
           <div className="flex gap-2">
-            <button type="button" onClick={onSwitchToLogin} className="flex-1 rounded-full bg-(--bg-color-body) px-2 py-3 text-center text-sm text-(--font-color-gray)">Sign In Existing Account</button>
+            <button type="button" onClick={onSwitchToLogin} className="flex-1 rounded-full bg-(--bg-color-body) px-2 py-3 text-center text-sm text-(--font-color-gray) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">Sign In Existing Account</button>
             <span className="flex flex-1 items-center justify-center rounded-full bg-(--bg-color-green) px-2 py-3 text-center text-sm font-semibold text-(--font-color-white)">Register as Citizen</span>
           </div>
           <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-2">
@@ -94,14 +94,14 @@ function ModalRegister({ isOpen = false, onClose = () => { }, onSwitchToLogin = 
               <div className="flex items-center gap-2 rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 focus-within:border-(--border-color-green)">
                 <img src="/icons/i-lock.svg" alt="Icon Lock" />
                 <input className="min-w-0 w-full bg-transparent text-sm text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light)" type={showPassword ? "text" : "password"} id="register-password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-                <button type="button" onClick={() => setShowPassword((prev) => !prev)} className="shrink-0">
+                <button type="button" onClick={() => setShowPassword((prev) => !prev)} className="shrink-0 rounded-full p-1 transition-colors hover:bg-(--bg-color-green-light)">
                   <img src={showPassword ? "/icons/i-eye-closed.svg" : "/icons/i-eye.svg"} alt="Toggle password visibility" />
                 </button>
               </div>
             </div>
             {error && <p className="text-sm text-(--font-color-red)">{error}</p>}
             {success && <p className="text-sm text-(--font-color-green)">{success}</p>}
-            <button type="submit" className="flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) hover:opacity-90">
+            <button type="submit" className="flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">
               <img src="/icons/i-check.svg" alt="Icon Check" />Create Account & Continue
             </button>
           </form>

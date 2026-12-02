@@ -81,7 +81,7 @@ function DetailReport() {
         <main className="mx-auto flex min-h-150 w-[90%] flex-col items-center justify-center gap-3 px-4 pt-20 text-center md:px-9">
           <h1 className="font-['Fraunces'] text-3xl font-semibold text-(--font-color-black)">Report not found</h1>
           <p className="text-sm text-(--font-color-gray)">The report you are looking for does not exist or may have been removed.</p>
-          <Link to="/live-feed" className="mt-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white)">Back to Live Feed</Link>
+          <Link to="/live-feed" className="mt-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">Back to Live Feed</Link>
         </main>
         <Footer />
       </div>
@@ -136,7 +136,7 @@ function DetailReport() {
       <main className="mx-auto mt-5 w-[90%] px-4 md:px-9">
         <div className="flex flex-col gap-5 pt-20">
           <div className="flex items-center justify-between gap-3">
-            <Link className="flex items-center gap-2 text-xs font-semibold text-(--font-color-green) no-underline" to="/live-feed">
+            <Link className="flex items-center gap-2 text-xs font-semibold text-(--font-color-green) no-underline transition-colors hover:text-(--font-color-black)" to="/live-feed">
               <img src="/icons/i-arrow-left-green.svg" alt="Icon Arrow Left" />
               Back to Live Feed
             </Link>
@@ -153,7 +153,7 @@ function DetailReport() {
                   navigator.clipboard.writeText(window.location.href);
                 }
               }}
-              className="flex shrink-0 items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-1.5 text-xs font-semibold text-(--font-color-black)"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-1.5 text-xs font-semibold text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
             >
               <img src="/icons/i-share.svg" alt="Icon Share" />
               Share
@@ -198,7 +198,7 @@ function DetailReport() {
                     {evidence.map((file) => (
                       <div key={file.id} className="flex flex-col overflow-hidden rounded-xl border border-(--border-color-gray) bg-(--bg-color-white)">
                         {file.type?.startsWith("image/") ? (
-                          <a href={file.data} target="_blank" rel="noreferrer">
+                          <a className="transition-opacity hover:opacity-80" href={file.data} target="_blank" rel="noreferrer">
                             <img className="block aspect-[1.8/1] w-full border-b border-(--border-color-gray) object-cover" src={file.data} alt={file.name} />
                           </a>
                         ) : file.type?.startsWith("video/") ? (
@@ -325,7 +325,7 @@ function DetailReport() {
                   <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-[0.08em] text-(--font-color-gray-light)">REPORTED BY</span>
                   <p className="text-sm font-semibold text-(--font-color-black)">{reporterName}</p>
                 </div>
-                <Link className="mt-1 flex items-center justify-center rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-3 py-2.5 text-center text-xs font-semibold text-(--font-color-white) no-underline" to="/user/topic">Report similar issue nearby</Link>
+                <Link className="mt-1 flex items-center justify-center rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-3 py-2.5 text-center text-xs font-semibold text-(--font-color-white) no-underline transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)" to="/user/topic">Report similar issue nearby</Link>
               </div>
             </aside>
           </div>

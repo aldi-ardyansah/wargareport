@@ -11,10 +11,10 @@ function Landing() {
           <h1 className="w-full font-['Fraunces'] text-3xl font-semibold text-(--font-color-black) sm:text-4xl md:w-[65%] md:text-5xl">See something broken? Snap it. We push the city to fix it.</h1>
           <p className="max-w-162.5 text-md leading-[1.75] text-(--font-color-gray)">Potholes, dark streetlights, PAM water leaks, or trash piles. Drop photos, track fixes like a food delivery order, and keep authorities accountable.</p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link className="flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) sm:px-6" to="/user/proof">
+            <Link className="flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:px-6" to="/user/proof">
               <img src="/icons/i-camera.svg" alt="Icon Camera" />Snap a report<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
             </Link>
-            <Link className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-5 py-3 text-sm font-semibold text-(--font-color-black)" to="/track">Track a case</Link>
+            <Link className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-5 py-3 text-sm font-semibold text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)" to="/track">Track a case</Link>
           </div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-black)">48</span>
@@ -55,7 +55,7 @@ function Landing() {
               <h3 className="font-['Fraunces'] text-xl font-semibold text-(--font-color-black)">Recent Community Reports</h3>
               <span className="text-xs text-(--font-color-gray-light)">Verified reports lodged in Jakarta and surrounding regions</span>
             </div>
-            <Link className="text-sm font-semibold leading-relaxed text-(--font-color-green)" to="/live-feed">View live feed<br />→</Link>
+            <Link className="text-sm font-semibold leading-relaxed text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="/live-feed">View live feed<br />→</Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-row gap-3 overflow-hidden rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) p-3 sm:p-4">
@@ -71,7 +71,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)"><img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />148</span>
-                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="#">Inspect<br />→</Link>
+                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="#">Inspect<br />→</Link>
                 </div>
               </div>
             </div>
@@ -88,7 +88,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)"><img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />92</span>
-                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="#">Inspect<br />→</Link>
+                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="#">Inspect<br />→</Link>
                 </div>
               </div>
             </div>
@@ -105,7 +105,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)"><img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />64</span>
-                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="#">Inspect<br />→</Link>
+                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="#">Inspect<br />→</Link>
                 </div>
               </div>
             </div>
@@ -122,7 +122,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 rounded-full border border-(--border-color-gray) px-3 py-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray)"><img src="/icons/i-thumbs-up.svg" alt="Icon Thumbs Up" />78</span>
-                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green)" to="#">Inspect<br />→</Link>
+                  <Link className="shrink-0 text-xs font-semibold leading-relaxed text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="#">Inspect<br />→</Link>
                 </div>
               </div>
             </div>

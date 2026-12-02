@@ -37,7 +37,11 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
             <span className="font-['IBM_Plex_Mono'] text-[10px] tracking-widest text-(--font-color-gray-light)">EDIT AGENCY</span>
             <h2 className="font-['Fraunces'] text-sm font-semibold leading-tight text-(--font-color-black)">{agency.name}</h2>
           </div>
-          <button type="button" onClick={onClose} className="ml-3 shrink-0 text-lg text-(--font-color-gray) hover:text-(--font-color-black)">
+          <button
+            type="button"
+            onClick={onClose}
+            className="ml-3 shrink-0 cursor-pointer text-lg text-(--font-color-gray) transition-colors hover:text-(--font-color-black)"
+          >
             &times;
           </button>
         </div>
@@ -54,7 +58,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   required
                   defaultValue={agency.name}
                   autoFocus
-                  className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 />
               </div>
 
@@ -66,7 +70,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   rows={3}
                   required
                   defaultValue={agency.jurisdiction}
-                  className="w-full resize-none rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full resize-none rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 />
               </div>
 
@@ -78,7 +82,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   name="hotline"
                   required
                   defaultValue={agency.hotline}
-                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 />
               </div>
 
@@ -90,7 +94,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   name="email"
                   required
                   defaultValue={agency.email}
-                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 />
               </div>
 
@@ -103,7 +107,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   required
                   placeholder="Street, district, city"
                   defaultValue={agency.address}
-                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) transition-colors focus:border-(--border-color-green)"
                 />
               </div>
 
@@ -117,7 +121,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
                   step="0.1"
                   required
                   defaultValue={agency.response}
-                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)"
+                  className="w-full rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)"
                 />
               </div>
             </div>
@@ -127,7 +131,7 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
             <button
               type="button"
               onClick={handleDelete}
-              className="rounded-full border border-(--border-color-red) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-red)"
+              className="cursor-pointer rounded-full border border-(--border-color-red) bg-(--bg-color-red) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white transition-colors hover:bg-(--bg-color-red-light) hover:text-(--font-color-red)"
             >
               Delete Agency
             </button>
@@ -135,13 +139,13 @@ function ModalEditAgency({ isOpen, onClose, agency, onSave, onDelete }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-black) hover:bg-(--bg-color-gray)"
+                className="cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) hover:opacity-90"
+                className="cursor-pointer rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
               >
                 Save Changes
               </button>

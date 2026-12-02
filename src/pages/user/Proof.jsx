@@ -97,7 +97,7 @@ export default function Proof() {
               </span>
               <p className="font-['Public_Sans'] mt-2 text-xs leading-[1.7] text-(--font-color-gray-light)">Our verification desk checks each report and routes it to the municipal agency (Bina Marga, PAM JAYA, Dishub, DLH, Satpol PP, Citata). Resolution timestamps are tracked publicly.</p>
             </div>
-            <Link to="/live-feed" className="font-['Public_Sans'] mt-3 block text-sm font-semibold text-(--font-color-green)">Cancel and return to feed</Link>
+            <Link to="/live-feed" className="font-['Public_Sans'] mt-3 block text-sm font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)">Cancel and return to feed</Link>
           </div>
           <div className="w-full rounded-2xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-4 sm:p-5 md:p-7.5 lg:w-3/4">
             <div className="pb-3">
@@ -115,13 +115,13 @@ export default function Proof() {
                 <input id="record-audio" type="file" accept="audio/*" multiple onChange={handleFileUpload} className="hidden" />
                 <input id="attach-video" type="file" accept="video/*" multiple onChange={handleFileUpload} className="hidden" />
                 <div className="mt-2 flex flex-wrap justify-center gap-2 font-['Public_Sans']">
-                  <label htmlFor="capture-photo" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) sm:px-4">
+                  <label htmlFor="capture-photo" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:px-4">
                     <img src="/icons/i-camera-black.svg" alt="Icon Camera" />Capture Photo
                   </label>
-                  <label htmlFor="record-audio" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) sm:px-4">
+                  <label htmlFor="record-audio" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:px-4">
                     <img src="/icons/i-record-black.svg" alt="Icon Record" />Record Audio Memo
                   </label>
-                  <label htmlFor="attach-video" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) sm:px-4">
+                  <label htmlFor="attach-video" className="flex cursor-pointer items-center gap-2 rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:px-4">
                     <img src="/icons/i-video-black.svg" alt="Icon Video" />Attach Video Clip
                   </label>
                 </div>
@@ -156,7 +156,7 @@ export default function Proof() {
                         <div className="p-3">
                           <span className="font-['Public_Sans'] flex items-center justify-between gap-2 text-xs font-medium text-(--font-color-black)">
                             <span className="min-w-0 break-all">{file.name}</span>
-                            <button type="button" onClick={() => handleRemoveEvidence(file.id)} className="shrink-0 cursor-pointer" aria-label={`Remove ${file.name}`}>
+                            <button type="button" onClick={() => handleRemoveEvidence(file.id)} className="shrink-0 cursor-pointer rounded-full border border-transparent p-1 transition-colors hover:border-(--border-color-red) hover:bg-(--bg-color-red-light)" aria-label={`Remove ${file.name}`}>
                               <img src="/icons/i-trashbin.svg" alt="Icon Trashbin" className="h-4 w-4" />
                             </button>
                           </span>
@@ -169,10 +169,10 @@ export default function Proof() {
               </div>
             </div>
             <div className="mt-1 flex flex-wrap items-center justify-between gap-3 border-t border-(--border-color-gray-light) pt-3">
-              <Link to="/user/location" className="font-['Public_Sans'] flex items-center gap-2 rounded-full border border-(--border-color-gray) px-4 py-2 text-sm font-medium text-(--font-color-black)">
+              <Link to="/user/location" className="font-['Public_Sans'] flex items-center gap-2 rounded-full border border-(--border-color-gray) px-4 py-2 text-sm font-medium text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">
                 <img src="/icons/i-arrow-left.svg" alt="Icon Arrow Left" />Back
               </Link>
-              <Link to="/user/review" className="font-['Public_Sans'] flex items-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white)">
+              <Link to="/user/review" className="font-['Public_Sans'] flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">
                 Continue<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
               </Link>
             </div>

@@ -107,7 +107,7 @@ export default function Track() {
                 type="text"
                 placeholder="citizen@example.com or phone number"
               />
-              <button type="submit" className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-(--font-color-green) px-4 py-2 text-xs font-semibold text-white sm:w-fit">
+              <button type="submit" className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-(--font-color-green) px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:w-fit">
                 <img src="/icons/i-search-white.svg" alt="Icon Search White" />
                 Lookup report status
                 <img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
@@ -137,7 +137,7 @@ export default function Track() {
                 <button
                   type="button"
                   onClick={() => navigate(`/detail-report/${result.id}`)}
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-4 py-2.5 text-xs font-semibold text-(--font-color-white)"
+                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-4 py-2.5 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                 >
                   View report details
                   <img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
@@ -150,7 +150,7 @@ export default function Track() {
               <button
                 type="button"
                 onClick={() => handleSample("CMP-2026-8841")}
-                className="cursor-pointer font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green)"
+                className="cursor-pointer font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)"
               >
                 CMP-2026-8841
               </button>
@@ -158,7 +158,7 @@ export default function Track() {
               <button
                 type="button"
                 onClick={() => handleSample("CMP-2026-8794")}
-                className="cursor-pointer font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green)"
+                className="cursor-pointer font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)"
               >
                 CMP-2026-8794 (Resolved)
               </button>
@@ -179,7 +179,7 @@ export default function Track() {
               </div>
             </div>
             <div>
-              <Link className="text-sm font-semibold text-(--font-color-green)" to="/live-feed">Browse recent public reports →</Link>
+              <Link className="text-sm font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)" to="/live-feed">Browse recent public reports →</Link>
             </div>
           </div>
         </div>

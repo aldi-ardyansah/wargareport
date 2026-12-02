@@ -104,7 +104,7 @@ export default function Topic() {
               </span>
               <p className="mt-2 text-xs leading-[1.7] text-(--font-color-gray-light)">Our verification desk checks each report and routes it to the municipal agency (Bina Marga, PAM JAYA, Dishub, DLH, Satpol PP, Citata). Resolution timestamps are tracked publicly.</p>
             </div>
-            <Link to="/live-feed" className="mt-3 block text-sm font-semibold text-(--font-color-green)">Cancel and return to feed</Link>
+            <Link to="/live-feed" className="mt-3 block text-sm font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)">Cancel and return to feed</Link>
           </div>
           <div className="w-full rounded-2xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-4 sm:p-5 md:p-7.5 lg:w-3/4">
             <div className="mb-3">
@@ -113,7 +113,7 @@ export default function Topic() {
               <span className="mt-1 block text-sm text-(--font-color-gray)">Select the municipal service category that best matches the issue observed.</span>
             </div>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="roads-transit" checked={selectedCategory?.id === "roads-transit"} onChange={() => handleCategoryChange("roads-transit")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-warning-green.svg" alt="Icon Warning" />
@@ -123,7 +123,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Pothole / Sidewalk (Trotoar)</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Potholes, broken sidewalk slabs, damaged drainage grates</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="water-sewage" checked={selectedCategory?.id === "water-sewage"} onChange={() => handleCategoryChange("water-sewage")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-water-green.svg" alt="Icon Water" />
@@ -133,7 +133,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Water Burst / Pipa Bocor</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Pipeline bursts, flooding tap leaks, dry taps</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="street-lighting" checked={selectedCategory?.id === "street-lighting"} onChange={() => handleCategoryChange("street-lighting")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-lighting-green.svg" alt="Icon Lighting" />
@@ -143,7 +143,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Dark Street / PJU Padam</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Dark street lamps (PJU), damaged base poles, broken traffic signals</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="sanitation-waste" checked={selectedCategory?.id === "sanitation-waste"} onChange={() => handleCategoryChange("sanitation-waste")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-trashbin-green.svg" alt="Icon Trashbin" />
@@ -153,7 +153,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Trash Pile / Sampah Liar</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Illegal dump spots in alleys, overflowing TPS bins, river refuse</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="public-parks-trees" checked={selectedCategory?.id === "public-parks-trees"} onChange={() => handleCategoryChange("public-parks-trees")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-tree-green.svg" alt="Icon Tree" />
@@ -163,7 +163,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Hazardous Tree / Rawan Tumbang</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Falling branches (pohon rawan tumbang), RPTRA playground hazards</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="noise-disturbance" checked={selectedCategory?.id === "noise-disturbance"} onChange={() => handleCategoryChange("noise-disturbance")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-speaker-green.svg" alt="Icon Speaker" />
@@ -173,7 +173,7 @@ export default function Topic() {
                 <span className="mt-3 block text-xs text-(--font-color-gray)">Late-night Noise / Ketertiban</span>
                 <p className="mt-2 text-xs leading-[1.4] text-(--font-color-gray-light)">Nocturnal construction past 22:00 WIB, sidewalk encroachment</p>
               </label>
-              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
+              <label className="relative cursor-pointer rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-white) p-3 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) has-checked:border-(--border-color-green) has-checked:bg-(--bg-color-green-light)">
                 <input type="radio" name="topic" value="building-zoning" checked={selectedCategory?.id === "building-zoning"} onChange={() => handleCategoryChange("building-zoning")} className="sr-only" />
                 <div className="flex w-full items-center gap-2 text-sm font-semibold text-(--font-color-black)">
                   <img className="shrink-0" src="/icons/i-building-green.svg" alt="Icon Building" />
@@ -185,8 +185,8 @@ export default function Topic() {
               </label>
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-(--border-color-gray-light) pt-4">
-              <Link to="/live-feed" className="px-4 py-2 text-sm font-semibold text-(--font-color-green)">Cancel</Link>
-              <Link to="/user/location" onClick={handleContinue} className="flex items-center justify-center gap-2 rounded-full bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white)">
+              <Link to="/live-feed" className="cursor-pointer px-4 py-2 text-sm font-semibold text-(--font-color-green) transition-colors hover:text-(--font-color-black)">Cancel</Link>
+              <Link to="/user/location" onClick={handleContinue} className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-2.5 text-sm font-semibold text-(--font-color-white) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)">
                 Continue<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
               </Link>
             </div>

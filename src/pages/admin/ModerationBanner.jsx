@@ -1,8 +1,17 @@
 import { Link } from "react-router";
+import { useSelector } from "react-redux";
+import { selectReports } from "../../features/report/reportSlice";
 import NavAdmin from "../../components/NavAdmin";
 import Footer from "../../components/Footer";
 
 function ModerationBanner() {
+  const reports = useSelector(selectReports);
+
+  const pendingReports = reports.filter(
+    (report) =>
+      report.status === "Submitted" || report.status === "In review"
+  );
+
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
       <NavAdmin />
@@ -20,23 +29,43 @@ function ModerationBanner() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-b border-(--border-color-gray) pb-3">
-          <Link to="/admin/escalation-desk" className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/escalation-desk"
+            className="flex items-center gap-2 rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             Escalation Desk
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-(--bg-color-green)/10 font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">1</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-(--bg-color-green)/10 font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">
+              {pendingReports.length}
+            </span>
           </Link>
-          <Link to="/admin/sla-benchmark" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/sla-benchmark"
+            className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             SLA Benchmarks
           </Link>
-          <Link to="/admin/categories" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/categories"
+            className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             Categories
           </Link>
-          <Link to="/admin/agencies" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/agencies"
+            className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             Agencies
           </Link>
-          <Link to="/admin/officer-accounts" className="rounded-full px-4 py-2 text-xs font-medium text-(--font-color-gray)">
+          <Link
+            to="/admin/officer-accounts"
+            className="rounded-full border border-transparent px-4 py-2 text-xs font-medium text-(--font-color-gray) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+          >
             Officer Accounts
           </Link>
-          <Link to="/admin/moderation" className="rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white)">
+          <Link
+            to="/admin/moderation"
+            className="rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white)"
+          >
             Moderation
           </Link>
         </div>

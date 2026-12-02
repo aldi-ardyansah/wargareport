@@ -66,18 +66,24 @@ function ModalEditCategoryForm({ category, onClose, onSave, onDelete }) {
             <span className="font-['IBM_Plex_Mono'] text-xs tracking-widest text-(--font-color-gray-light)">EDIT CATEGORY</span>
             <h2 className="font-['Fraunces'] text-lg font-semibold text-(--font-color-black)">{category.name}</h2>
           </div>
-          <button type="button" onClick={onClose} className="text-xl text-(--font-color-gray)">×</button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="cursor-pointer text-xl text-(--font-color-gray) transition-colors hover:text-(--font-color-black)"
+          >
+            ×
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5">
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CATEGORY NAME</label>
-            <input name="name" type="text" value={formData.name} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+            <input name="name" type="text" value={formData.name} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-green) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)" />
           </div>
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">RESPONSIBLE AGENCY</label>
-            <select name="bureau" value={formData.bureau} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+            <select name="bureau" value={formData.bureau} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)">
               <option value="Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)">Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)</option>
               <option value="Perumda PAM JAYA (Clean Drinking Water)">Perumda PAM JAYA (Clean Drinking Water)</option>
               <option value="Dinas Perhubungan DKI Jakarta (PJU & Traffic)">Dinas Perhubungan DKI Jakarta (PJU & Traffic)</option>
@@ -91,11 +97,11 @@ function ModalEditCategoryForm({ category, onClose, onSave, onDelete }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">SLA WINDOW (HOURS)</label>
-              <input name="target" type="number" min="1" value={formData.target} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+              <input name="target" type="number" min="1" value={formData.target} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)" />
             </div>
             <div className="flex flex-col gap-1">
               <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">ICON</label>
-              <select name="icon" value={formData.icon} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)">
+              <select name="icon" value={formData.icon} onChange={handleChange} className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)">
                 <option>General</option>
                 <option>Warning</option>
                 <option>Roads</option>
@@ -110,19 +116,36 @@ function ModalEditCategoryForm({ category, onClose, onSave, onDelete }) {
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CITIZEN-FACING LABEL</label>
-            <input name="description" type="text" value={formData.description} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none focus:border-(--border-color-green)" />
+            <input name="description" type="text" value={formData.description} onChange={handleChange} required className="w-full rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2.5 text-xs text-(--font-color-black) outline-none transition-colors focus:border-(--border-color-green)" />
           </div>
 
           <div className="flex flex-col gap-1">
             <label className="font-['IBM_Plex_Mono'] text-xs font-semibold tracking-wider text-(--font-color-gray)">CITIZEN HINT</label>
-            <textarea name="hint" rows="4" value={formData.hint} onChange={handleChange} placeholder="Short examples shown on the filing wizard" className="w-full resize-none rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3 text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) focus:border-(--border-color-green)" />
+            <textarea name="hint" rows="4" value={formData.hint} onChange={handleChange} placeholder="Short examples shown on the filing wizard" className="w-full resize-none rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-3 text-xs leading-relaxed text-(--font-color-black) outline-none placeholder:text-(--font-color-gray-light) transition-colors focus:border-(--border-color-green)" />
           </div>
 
           <div className="mt-auto flex flex-col gap-2 border-t border-(--border-color-gray) pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <button type="button" onClick={handleDelete} className="w-full rounded-full border border-(--border-color-red) px-4 py-2 text-xs font-semibold text-(--font-color-red) sm:w-auto">Delete Category</button>
+            <button
+              type="button"
+              onClick={handleDelete}
+              className="w-full cursor-pointer rounded-full border border-(--border-color-red) bg-(--bg-color-red) px-4 py-2 font-['Public_Sans'] text-xs font-semibold text-white transition-colors hover:bg-(--bg-color-red-light) hover:text-(--font-color-red) sm:w-auto"
+            >
+              Delete Category
+            </button>
             <div className="flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
-              <button type="button" onClick={onClose} className="w-full rounded-full border border-(--border-color-gray) px-4 py-2 text-xs font-semibold text-(--font-color-black) sm:w-auto">Cancel</button>
-              <button type="submit" className="w-full rounded-full bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) sm:w-auto">Save Changes</button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full cursor-pointer rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-4 py-2 text-xs font-semibold text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:w-auto"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="w-full cursor-pointer rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:w-auto"
+              >
+                Save Changes
+              </button>
             </div>
           </div>
         </form>
