@@ -10,8 +10,8 @@ import {
   updateAgency,
   deleteAgency,
   selectAgencies
-} from "../../features/agency/agencySlice";
-import { selectReports } from "../../features/report/reportSlice";
+} from "../../store/slices/agencySlice";
+import { selectReports } from "../../store/slices/reportSlice";
 
 function Agencies() {
   const dispatch = useDispatch();

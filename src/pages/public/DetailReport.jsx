@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router";
 import { useSelector } from "react-redux";
 import NavPublic from "../../components/NavPublic";
 import Footer from "../../components/Footer";
-import { selectAgencies } from "../../features/agency/agencySlice";
+import { selectAgencies } from "../../store/slices/agencySlice";
 
 function DetailReport() {
   const { id } = useParams();

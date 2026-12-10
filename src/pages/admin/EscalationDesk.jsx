@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import NavAdmin from "../../components/NavAdmin";
 import Footer from "../../components/Footer";
 import ModalReview from "../../components/ModalReview";
-import { selectReports } from "../../features/report/reportSlice";
+import { selectReports } from "../../store/slices/reportSlice";
 
 function EscalationDesk() {
   const reports = useSelector(selectReports);

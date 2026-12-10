@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { resetJustLoggedOut } from "../features/auth/authSlice";
+import { resetJustLoggedOut } from "../store/slices/authSlice";
 import ModalLogin from "./ModalLogin";
 import ModalRegister from "./ModalRegister";
 import NavUser from "./NavUser";

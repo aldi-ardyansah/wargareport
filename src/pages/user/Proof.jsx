@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { addEvidence, removeEvidence } from "../../features/report/reportSlice";
+import { addEvidence, removeEvidence } from "../../store/slices/reportSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 

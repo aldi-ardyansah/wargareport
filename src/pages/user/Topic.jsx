@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
-import { updateCategory } from "../../features/report/reportSlice";
+import { updateCategory } from "../../store/slices/reportSlice";
 
 export default function Topic() {
   const dispatch = useDispatch();

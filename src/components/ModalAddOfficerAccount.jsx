@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { selectAgencies } from "../features/agency/agencySlice";
+import { selectAgencies } from "../store/slices/agencySlice";
 
 function ModalAddOfficerAccount({ isOpen, onClose, onCreate }) {
   const agencies = useSelector(selectAgencies);

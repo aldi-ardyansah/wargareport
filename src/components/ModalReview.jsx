@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateReportRouting, rejectReport } from "../features/report/reportSlice";
-import { selectOfficers } from "../features/officer/officerSlice";
-import { selectAgencies } from "../features/agency/agencySlice";
+import { updateReportRouting, rejectReport } from "../store/slices/reportSlice";
+import { selectOfficers } from "../store/slices/officerSlice";
+import { selectAgencies } from "../store/slices/agencySlice";
 
 const categories = [
   { value: "roads-transit", label: "Roads & Transit" },

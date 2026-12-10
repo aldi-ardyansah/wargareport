@@ -9,8 +9,8 @@ import {
   addOfficer,
   selectOfficers,
   toggleOfficerStatus
-} from "../../features/officer/officerSlice";
-import { selectReports } from "../../features/report/reportSlice";
+} from "../../store/slices/officerSlice";
+import { selectReports } from "../../store/slices/reportSlice";
 
 const generatePassword = () => {
   const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";

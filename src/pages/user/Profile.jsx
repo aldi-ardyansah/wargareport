@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { updateProfile } from "../../features/auth/authSlice";
+import { updateProfile } from "../../store/slices/authSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 

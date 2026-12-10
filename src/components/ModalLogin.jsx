@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { useDispatch } from "react-redux";
-import { login } from "../features/auth/authSlice";
+import { login } from "../store/slices/authSlice";
 
 function ModalLogin({ isOpen = false, onClose = () => { }, onSwitchToRegister = () => { } }) {
   const dispatch = useDispatch();

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { updateReview, submitReport } from "../../features/report/reportSlice";
+import { updateReview, submitReport } from "../../store/slices/reportSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 

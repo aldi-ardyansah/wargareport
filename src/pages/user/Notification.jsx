@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
-import { selectReports } from "../../features/report/reportSlice";
+import { selectReports } from "../../store/slices/reportSlice";
 import NavLogin from "../../components/NavUser";
 import Footer from "../../components/Footer";
 

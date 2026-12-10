@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../features/auth/authSlice";
+import { logout } from "../store/slices/authSlice";
 
 function NavUser() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
