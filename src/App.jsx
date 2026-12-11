@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -38,7 +38,6 @@ function App() {
         <Route path="/help" element={<Help />} />
         <Route path="/detail-report" element={<DetailReport />} />
         <Route path="/detail-report/:id" element={<DetailReport />} />
-        <Route path="/not-found" element={<NotFound />} />
 
         <Route element={<ProtectedRoute allowedRole="user" />}>
           <Route path="/user/topic" element={<Topic />} />
@@ -63,7 +62,7 @@ function App() {
           <Route path="/admin/moderation" element={<ModerationBanner />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/not-found" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
