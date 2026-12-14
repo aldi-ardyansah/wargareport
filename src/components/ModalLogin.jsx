@@ -27,8 +27,8 @@ function ModalLogin({ isOpen = false, onClose = () => { }, onSwitchToRegister = 
     const target = location.state?.from
       ? `${location.state.from.pathname}${location.state.from.search}${location.state.from.hash}`
       : result.user.role === "admin"
-        ? "/admin/escalation-desk"
-        : "/user/topic";
+        ? "/"
+        : "/";
 
     onClose();
 
