@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
 import { selectReports } from "../../store/slices/reportSlice";
@@ -18,11 +18,8 @@ function getStoredReadNotifications() {
 
 function formatTime(date) {
   if (!date) return "";
-
   const parsedDate = new Date(date);
-
   if (Number.isNaN(parsedDate.getTime())) return "";
-
   return parsedDate.toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit"
@@ -31,11 +28,8 @@ function formatTime(date) {
 
 function formatDate(date) {
   if (!date) return "";
-
   const parsedDate = new Date(date);
-
   if (Number.isNaN(parsedDate.getTime())) return "";
-
   return parsedDate.toLocaleString("en-US", {
     month: "short",
     day: "numeric",
@@ -67,18 +61,13 @@ function Notification() {
   const currentUser = useSelector((state) => state.auth.currentUser);
 
   const [activeCategory, setActiveCategory] = useState("All");
-  const [readNotifications, setReadNotifications] = useState(
-    getStoredReadNotifications
-  );
+  const [readNotifications, setReadNotifications] = useState(getStoredReadNotifications);
   const [selectedNotificationId, setSelectedNotificationId] = useState(null);
 
   const categories = ["All", "Unread", "Status", "Replies"];
 
   const userReports = useMemo(
-    () =>
-      reports.filter(
-        (report) => report.userId === currentUser?.id
-      ),
+    () => reports.filter((report) => report.userId === currentUser?.id),
     [reports, currentUser]
   );
 
@@ -94,78 +83,72 @@ function Notification() {
           note: activity.note,
           actor: activity.actor,
           createdAt: activity.createdAt,
-          bureau:
-            report.agency ||
-            report.category?.bureau ||
-            "Municipal Agency",
-          address:
-            report.location?.address ||
-            "Location not specified",
+          bureau: report.agency || report.category?.bureau || "Municipal Agency",
+          address: report.location?.address || "Location not specified",
           type: "Status"
         }))
       )
-      .sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() -
-          new Date(a.createdAt).getTime()
-      );
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }, [userReports]);
 
-  useEffect(() => {
+  const updateReadNotifications = (updatedNotifications) => {
+    setReadNotifications(updatedNotifications);
+
     try {
       localStorage.setItem(
         READ_NOTIFICATIONS_KEY,
-        JSON.stringify(readNotifications)
+        JSON.stringify(updatedNotifications)
       );
     } catch {
       console.log("Unable to save notification read status.");
     }
-  }, [readNotifications]);
+
+    window.dispatchEvent(
+      new CustomEvent("notificationsUpdated", {
+        detail: updatedNotifications
+      })
+    );
+  };
+
+  const handleSelectNotification = (notification) => {
+    setSelectedNotificationId(notification.id);
+
+    if (!readNotifications.includes(notification.id)) {
+      updateReadNotifications([...readNotifications, notification.id]);
+    }
+  };
+
+  const handleMarkAllAsRead = () => {
+    const updatedNotifications = [
+      ...new Set([
+        ...readNotifications,
+        ...notifications.map((notification) => notification.id)
+      ])
+    ];
+
+    updateReadNotifications(updatedNotifications);
+  };
 
   const filteredNotifications = notifications.filter((notification) => {
     switch (activeCategory) {
       case "Unread":
         return !readNotifications.includes(notification.id);
-
       case "Status":
         return notification.type === "Status";
-
       case "Replies":
         return notification.type === "Reply";
-
       default:
         return true;
     }
   });
 
   const selectedNotification =
-    filteredNotifications.find(
-      (notification) => notification.id === selectedNotificationId
-    ) || filteredNotifications[0];
+    filteredNotifications.find((notification) => notification.id === selectedNotificationId) ||
+    filteredNotifications[0];
 
   const unreadCount = notifications.filter(
     (notification) => !readNotifications.includes(notification.id)
   ).length;
-
-  const handleSelectNotification = (notification) => {
-    setSelectedNotificationId(notification.id);
-
-    if (!readNotifications.includes(notification.id)) {
-      setReadNotifications((previous) => [
-        ...previous,
-        notification.id
-      ]);
-    }
-  };
-
-  const handleMarkAllAsRead = () => {
-    setReadNotifications((previous) => [
-      ...new Set([
-        ...previous,
-        ...notifications.map((notification) => notification.id)
-      ])
-    ]);
-  };
 
   return (
     <div className="min-h-screen bg-(--bg-color-body) font-['Public_Sans']">
@@ -183,7 +166,6 @@ function Notification() {
                 <h1 className="font-['Fraunces'] text-3xl font-semibold text-(--font-color-black) sm:text-4xl">
                   Notifications
                 </h1>
-
                 {unreadCount > 0 && (
                   <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-(--bg-color-green-light) px-2 font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green)">
                     {unreadCount}
@@ -206,7 +188,6 @@ function Notification() {
               <span className="mr-1 font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
                 FILTER:
               </span>
-
               {categories.map((category) => (
                 <button
                   key={category}
@@ -229,16 +210,13 @@ function Notification() {
               {filteredNotifications.length > 0 ? (
                 filteredNotifications.map((notification) => {
                   const isRead = readNotifications.includes(notification.id);
-                  const isSelected =
-                    selectedNotification?.id === notification.id;
+                  const isSelected = selectedNotification?.id === notification.id;
 
                   return (
                     <button
                       key={notification.id}
                       type="button"
-                      onClick={() =>
-                        handleSelectNotification(notification)
-                      }
+                      onClick={() => handleSelectNotification(notification)}
                       className={`cursor-pointer border-b border-(--border-color-gray-light) p-4 text-left transition-colors last:border-b-0 sm:p-5 ${
                         isSelected
                           ? "border-l-4 border-l-(--border-color-green) bg-(--bg-color-green-light)"
@@ -249,7 +227,6 @@ function Notification() {
                         <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-green)">
                           {notification.reference}
                         </span>
-
                         <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
                           {formatTime(notification.createdAt)}
                         </span>
@@ -261,11 +238,8 @@ function Notification() {
 
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-(--font-color-gray-light)">
-                          {notification.type === "Reply"
-                            ? "Reply"
-                            : "Status Change"}
+                          {notification.type === "Reply" ? "Reply" : "Status Change"}
                         </span>
-
                         {!isRead && (
                           <span className="size-2 rounded-full bg-(--bg-color-green)" />
                         )}
@@ -278,7 +252,6 @@ function Notification() {
                   <span className="font-['Fraunces'] text-lg font-semibold text-(--font-color-black)">
                     No notifications
                   </span>
-
                   <p className="mt-2 text-sm leading-relaxed text-(--font-color-gray)">
                     {activeCategory === "Unread"
                       ? "You are all caught up. There are no unread notifications."
@@ -298,15 +271,12 @@ function Notification() {
                       <span className="font-['IBM_Plex_Mono'] text-xs font-medium tracking-wider text-(--font-color-gray-light)">
                         INCIDENT REFERENCE
                       </span>
-
                       <span className="font-['IBM_Plex_Mono'] text-base font-semibold text-(--font-color-green) sm:text-lg">
                         {selectedNotification.reference}
                       </span>
                     </div>
-
                     <div className="flex items-center gap-2 rounded-full border border-(--border-color-gray-light) bg-(--bg-color-body) px-3 py-1">
                       <img src="/icons/i-clock.svg" alt="Icon Clock" />
-
                       <span className="text-sm text-(--font-color-black)">
                         {selectedNotification.status}
                       </span>
@@ -318,7 +288,6 @@ function Notification() {
                       <h2 className="font-['Fraunces'] text-xl font-semibold text-(--font-color-black)">
                         {getNotificationTitle(selectedNotification.status)}
                       </h2>
-
                       <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
                         Dispatched {formatDate(selectedNotification.createdAt)}
                       </span>
@@ -326,51 +295,25 @@ function Notification() {
 
                     <div className="flex flex-col gap-3 rounded-xl border border-(--border-color-gray-light) bg-(--bg-color-body) p-4">
                       <div>
-                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
-                          REPORT TITLE
-                        </span>
-
-                        <p className="mt-1 text-sm font-semibold text-(--font-color-black)">
-                          {selectedNotification.reportTitle}
-                        </p>
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">REPORT TITLE</span>
+                        <p className="mt-1 text-sm font-semibold text-(--font-color-black)">{selectedNotification.reportTitle}</p>
                       </div>
-
                       <div>
-                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
-                          RESPONSIBLE BUREAU
-                        </span>
-
-                        <p className="mt-1 text-sm text-(--font-color-black)">
-                          {selectedNotification.bureau}
-                        </p>
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">RESPONSIBLE BUREAU</span>
+                        <p className="mt-1 text-sm text-(--font-color-black)">{selectedNotification.bureau}</p>
                       </div>
-
                       <div>
-                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
-                          LOCATION
-                        </span>
-
-                        <p className="mt-1 text-sm text-(--font-color-black)">
-                          {selectedNotification.address}
-                        </p>
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">LOCATION</span>
+                        <p className="mt-1 text-sm text-(--font-color-black)">{selectedNotification.address}</p>
                       </div>
-
                       <div>
-                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
-                          ACTIVITY DETAILS
-                        </span>
-
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">ACTIVITY DETAILS</span>
                         <p className="mt-1 text-sm leading-[1.7] text-(--font-color-black)">
-                          {selectedNotification.note ||
-                            "The report status has been updated."}
+                          {selectedNotification.note || "The report status has been updated."}
                         </p>
                       </div>
-
                       <div>
-                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">
-                          UPDATED BY
-                        </span>
-
+                        <span className="font-['IBM_Plex_Mono'] text-xs text-(--font-color-gray-light)">UPDATED BY</span>
                         <p className="mt-1 text-sm text-(--font-color-black)">
                           {selectedNotification.actor || "Administrator"}
                         </p>
@@ -382,10 +325,7 @@ function Notification() {
                       className="mt-4 flex w-fit flex-wrap items-center gap-3 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                     >
                       Open complaint tracking record
-                      <img
-                        src="/icons/i-arrow-right.svg"
-                        alt="Icon Arrow Right"
-                      />
+                      <img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
                     </Link>
                   </div>
                 </>
@@ -394,7 +334,6 @@ function Notification() {
                   <span className="font-['Fraunces'] text-lg font-semibold text-(--font-color-black)">
                     Select a notification
                   </span>
-
                   <p className="mt-2 text-sm text-(--font-color-gray)">
                     Select a notification from the list to view its details.
                   </p>
