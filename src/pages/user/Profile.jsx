@@ -18,6 +18,7 @@ function Profile() {
   }));
 
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
 
   function handleChange(e) {
     const { id, value } = e.target;
@@ -37,12 +38,14 @@ function Profile() {
 
     if (!allowedTypes.includes(file.type)) {
       setMessage("Please select a JPG, PNG, or WebP image.");
+      setIsError(true);
       e.target.value = "";
       return;
     }
 
     if (file.size > 1024 * 1024) {
       setMessage("Image size must not exceed 1 MB.");
+      setIsError(true);
       e.target.value = "";
       return;
     }
@@ -50,16 +53,25 @@ function Profile() {
     const reader = new FileReader();
 
     reader.onloadend = () => {
+      if (reader.error) {
+        setMessage("Failed to read the selected image.");
+        setIsError(true);
+        return;
+      }
+
       setFormData((prev) => ({
         ...prev,
         profileImage: reader.result
       }));
 
       setMessage("Photo preview updated. Save your changes to apply it.");
+      setIsError(false);
     };
 
     reader.onerror = () => {
       setMessage("Failed to read the selected image.");
+      setIsError(true);
+      e.target.value = "";
     };
 
     reader.readAsDataURL(file);
@@ -68,8 +80,11 @@ function Profile() {
   function handleSubmit(e) {
     e.preventDefault();
 
+    if (isError) return;
+
     const result = dispatch(updateProfile(formData));
     setMessage(result.message);
+    setIsError(false);
   }
 
   return (
@@ -238,14 +253,15 @@ function Profile() {
                 </div>
               </div>
               {message && (
-                <p className="mt-3 text-xs text-(--font-color-green)">
+                <p className={`mt-3 text-xs ${isError ? "text-(--font-color-red)" : "text-(--font-color-green)"}`}>
                   {message}
                 </p>
               )}
               <div className="mt-4 flex justify-start">
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+                  disabled={isError}
+                  className="cursor-pointer rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-xs font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Save profile changes
                 </button>
