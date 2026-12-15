@@ -1,20 +1,14 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { selectReports } from "../../store/slices/reportSlice";
+import {
+  markAdminNotificationAsRead,
+  markAllAdminNotificationsAsRead,
+  selectAdminReadNotifications
+} from "../../store/slices/notificationSlice";
 import NavAdmin from "../../components/NavAdmin";
 import Footer from "../../components/Footer";
-
-const READ_NOTIFICATIONS_KEY = "adminReadNotifications";
-
-function getStoredReadNotifications() {
-  try {
-    const stored = localStorage.getItem(READ_NOTIFICATIONS_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-}
 
 function formatTime(date) {
   if (!date) return "";
@@ -63,12 +57,11 @@ function getNotificationTitle(status) {
 }
 
 function NotificationAdmin() {
+  const dispatch = useDispatch();
   const reports = useSelector(selectReports);
+  const readNotifications = useSelector(selectAdminReadNotifications);
 
   const [activeCategory, setActiveCategory] = useState("All");
-  const [readNotifications, setReadNotifications] = useState(
-    getStoredReadNotifications
-  );
   const [selectedNotificationId, setSelectedNotificationId] = useState(null);
 
   const categories = ["All", "Unread", "Status"];
@@ -87,7 +80,7 @@ function NotificationAdmin() {
           createdAt: activity.createdAt,
           bureau: report.agency || report.category?.bureau || "Unassigned",
           address: report.location?.address || "Location not specified",
-          reporter: report.review?.reporterName || "Citizen",
+          reporter: report.reporterName || "Citizen",
           type: "Status"
         }))
       )
@@ -98,45 +91,24 @@ function NotificationAdmin() {
       );
   }, [reports]);
 
-  const updateReadNotifications = (updatedNotifications) => {
-    setReadNotifications(updatedNotifications);
-
-    try {
-      localStorage.setItem(
-        READ_NOTIFICATIONS_KEY,
-        JSON.stringify(updatedNotifications)
-      );
-    } catch {
-      console.log("Unable to save admin notification read status.");
-    }
-
-    window.dispatchEvent(
-      new CustomEvent("adminNotificationsUpdated", {
-        detail: updatedNotifications
-      })
-    );
-  };
-
   const handleSelectNotification = (notification) => {
     setSelectedNotificationId(notification.id);
 
     if (!readNotifications.includes(notification.id)) {
-      updateReadNotifications([
-        ...readNotifications,
-        notification.id
-      ]);
+      dispatch(
+        markAdminNotificationAsRead({
+          notificationId: notification.id
+        })
+      );
     }
   };
 
   const handleMarkAllAsRead = () => {
-    const updatedNotifications = [
-      ...new Set([
-        ...readNotifications,
-        ...notifications.map((notification) => notification.id)
-      ])
-    ];
-
-    updateReadNotifications(updatedNotifications);
+    dispatch(
+      markAllAdminNotificationsAsRead({
+        notificationIds: notifications.map((notification) => notification.id)
+      })
+    );
   };
 
   const filteredNotifications = notifications.filter((notification) => {
@@ -221,8 +193,7 @@ function NotificationAdmin() {
               {filteredNotifications.length > 0 ? (
                 filteredNotifications.map((notification) => {
                   const isRead = readNotifications.includes(notification.id);
-                  const isSelected =
-                    selectedNotification?.id === notification.id;
+                  const isSelected = selectedNotification?.id === notification.id;
 
                   return (
                     <button
@@ -347,8 +318,7 @@ function NotificationAdmin() {
                         </span>
 
                         <p className="mt-1 text-sm leading-[1.7] text-(--font-color-black)">
-                          {selectedNotification.note ||
-                            "The report activity has been updated."}
+                          {selectedNotification.note || "The report activity has been updated."}
                         </p>
                       </div>
 
@@ -364,14 +334,11 @@ function NotificationAdmin() {
                     </div>
 
                     <Link
-                      to={`/admin/escalation-desk`}
+                      to="/admin/escalation-desk"
                       className="mt-4 flex w-fit flex-wrap items-center gap-3 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-4 py-2 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                     >
                       Open escalation desk
-                      <img
-                        src="/icons/i-arrow-right.svg"
-                        alt="Icon Arrow Right"
-                      />
+                      <img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
                     </Link>
                   </div>
                 </>

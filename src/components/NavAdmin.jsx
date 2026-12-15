@@ -1,61 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { selectReports } from "../store/slices/reportSlice";
+import { selectAdminReadNotifications } from "../store/slices/notificationSlice";
 import { logout } from "../store/slices/authSlice";
-
-const READ_NOTIFICATIONS_KEY = "adminReadNotifications";
-
-function getStoredReadNotifications() {
-  try {
-    const stored = localStorage.getItem(READ_NOTIFICATIONS_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-}
 
 function NavAdmin() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [readNotifications, setReadNotifications] = useState(
-    getStoredReadNotifications
-  );
 
   const { currentUser } = useSelector((state) => state.auth);
   const reports = useSelector(selectReports);
+  const readNotifications = useSelector(selectAdminReadNotifications);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const handleNotificationsUpdated = (event) => {
-      setReadNotifications(
-        Array.isArray(event.detail) ? event.detail : []
-      );
-    };
-
-    const handleStorageChange = (event) => {
-      if (event.key === READ_NOTIFICATIONS_KEY) {
-        setReadNotifications(getStoredReadNotifications());
-      }
-    };
-
-    window.addEventListener(
-      "adminNotificationsUpdated",
-      handleNotificationsUpdated
-    );
-
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener(
-        "adminNotificationsUpdated",
-        handleNotificationsUpdated
-      );
-
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   const notifications = reports.flatMap((report) =>
     (report.activityHistory || []).map((activity) => ({

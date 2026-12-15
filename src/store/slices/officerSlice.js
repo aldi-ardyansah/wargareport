@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const STORAGE_KEY = "officers";
-
 const initialOfficers = [
   {
     id: 1,
@@ -25,63 +23,35 @@ const initialOfficers = [
   }
 ];
 
-function getInitialOfficers() {
-  try {
-    const storedOfficers = localStorage.getItem(STORAGE_KEY);
-
-    if (storedOfficers) {
-      const officers = JSON.parse(storedOfficers);
-
-      const migratedOfficers = officers.map((officer) => {
-        if (officer.agencyId) {
-          return officer;
-        }
-
-        const agencyId =
-          officer.agency === "PAM JAYA"
-            ? 2
-            : officer.agency === "Dinas Bina Marga"
-              ? 1
-              : null;
-
-        const agency = initialOfficers.find(
-          (item) => item.agencyId === agencyId
-        )?.agency || officer.agency;
-
-        return {
-          ...officer,
-          agencyId,
-          agency
-        };
-      });
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(migratedOfficers));
-
-      return migratedOfficers;
+function migrateOfficers(officers) {
+  return officers.map((officer) => {
+    if (officer.agencyId) {
+      return officer;
     }
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(initialOfficers));
-    return initialOfficers;
-  } catch (error) {
-    console.error("Failed to load officer accounts:", error);
-    return initialOfficers;
-  }
-}
+    const agencyId =
+      officer.agency === "PAM JAYA"
+        ? 2
+        : officer.agency === "Dinas Bina Marga"
+          ? 1
+          : null;
 
-function saveOfficers(officers) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(officers));
-    return true;
-  } catch (error) {
-    console.error("Failed to save officer accounts:", error);
-    return false;
-  }
+    const agency = initialOfficers.find(
+      (item) => item.agencyId === agencyId
+    )?.agency || officer.agency;
+
+    return {
+      ...officer,
+      agencyId,
+      agency
+    };
+  });
 }
 
 const officerSlice = createSlice({
   name: "officer",
   initialState: {
-    officers: getInitialOfficers()
+    officers: initialOfficers
   },
   reducers: {
     addOfficer: (state, action) => {
@@ -91,7 +61,6 @@ const officerSlice = createSlice({
       };
 
       state.officers.push(newOfficer);
-      saveOfficers(state.officers);
     },
 
     updateOfficer: (state, action) => {
@@ -102,16 +71,12 @@ const officerSlice = createSlice({
           ? { ...officer, ...updatedData }
           : officer
       );
-
-      saveOfficers(state.officers);
     },
 
     deleteOfficer: (state, action) => {
       state.officers = state.officers.filter(
         (officer) => officer.id !== action.payload
       );
-
-      saveOfficers(state.officers);
     },
 
     toggleOfficerStatus: (state, action) => {
@@ -123,8 +88,6 @@ const officerSlice = createSlice({
             }
           : officer
       );
-
-      saveOfficers(state.officers);
     }
   }
 });
@@ -137,5 +100,7 @@ export const {
 } = officerSlice.actions;
 
 export const selectOfficers = (state) => state.officer.officers;
+
+export { migrateOfficers };
 
 export default officerSlice.reducer;

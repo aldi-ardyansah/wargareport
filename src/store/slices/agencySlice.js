@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const STORAGE_KEY = "agencies";
-
 const initialAgencies = [
   {
     id: 1,
@@ -11,7 +9,7 @@ const initialAgencies = [
     email: "pengaduan@binamarga.jakarta.go.id",
     address: "Jl. Taman Jatibaru No. 1, Gambir, Jakarta Pusat 10150",
     response: 2.1,
-    cases: 142,
+    cases: 142
   },
   {
     id: 2,
@@ -21,7 +19,7 @@ const initialAgencies = [
     email: "layanan@pamjaya.co.id",
     address: "DKI Jakarta",
     response: 1.4,
-    cases: 64,
+    cases: 64
   },
   {
     id: 3,
@@ -31,7 +29,7 @@ const initialAgencies = [
     email: "dispatch@dishub.jakarta.go.id",
     address: "DKI Jakarta",
     response: 1.8,
-    cases: 95,
+    cases: 95
   },
   {
     id: 4,
@@ -41,7 +39,7 @@ const initialAgencies = [
     email: "satgas.kebersihan@lingkunganhidup.jakarta.go.id",
     address: "DKI Jakarta",
     response: 1.6,
-    cases: 89,
+    cases: 89
   },
   {
     id: 5,
@@ -51,7 +49,7 @@ const initialAgencies = [
     email: "forestry@pertamanan.jakarta.go.id",
     address: "DKI Jakarta",
     response: 2.8,
-    cases: 41,
+    cases: 41
   },
   {
     id: 6,
@@ -61,7 +59,7 @@ const initialAgencies = [
     email: "pengaduan@satpolpp.jakarta.go.id",
     address: "DKI Jakarta",
     response: 2.3,
-    cases: 53,
+    cases: 53
   },
   {
     id: 7,
@@ -71,44 +69,14 @@ const initialAgencies = [
     email: "pengaduan@citata.jakarta.go.id",
     address: "DKI Jakarta",
     response: 2.6,
-    cases: 37,
-  },
+    cases: 37
+  }
 ];
-
-function getInitialAgencies() {
-  try {
-    const storedAgencies = localStorage.getItem(STORAGE_KEY);
-
-    if (storedAgencies) {
-      const parsedAgencies = JSON.parse(storedAgencies);
-
-      if (Array.isArray(parsedAgencies)) {
-        return parsedAgencies;
-      }
-    }
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(initialAgencies));
-    return initialAgencies;
-  } catch (error) {
-    console.error("Failed to load agencies:", error);
-    return initialAgencies;
-  }
-}
-
-function saveAgencies(agencies) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(agencies));
-    return true;
-  } catch (error) {
-    console.error("Failed to save agencies:", error);
-    return false;
-  }
-}
 
 const agencySlice = createSlice({
   name: "agency",
   initialState: {
-    agencies: getInitialAgencies()
+    agencies: initialAgencies
   },
   reducers: {
     addAgency: (state, action) => {
@@ -119,7 +87,6 @@ const agencySlice = createSlice({
       };
 
       state.agencies.push(newAgency);
-      saveAgencies(state.agencies);
     },
 
     updateAgency: (state, action) => {
@@ -133,16 +100,12 @@ const agencySlice = createSlice({
             }
           : agency
       );
-
-      saveAgencies(state.agencies);
     },
 
     deleteAgency: (state, action) => {
       state.agencies = state.agencies.filter(
         (agency) => agency.id !== action.payload
       );
-
-      saveAgencies(state.agencies);
     }
   }
 });

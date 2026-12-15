@@ -1,36 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/slices/authSlice";
 import { selectReports } from "../store/slices/reportSlice";
+import { selectUserReadNotifications } from "../store/slices/notificationSlice";
 
 function NavUser() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [readNotifications, setReadNotifications] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("readNotifications")) || [];
-    } catch {
-      return [];
-    }
-  });
 
   const { currentUser } = useSelector((state) => state.auth);
   const reports = useSelector(selectReports);
+
+  const readNotifications = useSelector((state) =>
+    selectUserReadNotifications(state, currentUser?.id)
+  );
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-
-  useEffect(() => {
-    const handleNotificationsUpdated = (event) => {
-      setReadNotifications(event.detail);
-    };
-
-    window.addEventListener("notificationsUpdated", handleNotificationsUpdated);
-
-    return () => {
-      window.removeEventListener("notificationsUpdated", handleNotificationsUpdated);
-    };
-  }, []);
 
   function handleLogout() {
     dispatch(logout());

@@ -15,51 +15,11 @@ function encodePassword(password) {
   return btoa(unescape(encodeURIComponent(password)));
 }
 
-function getInitialUsers() {
-  const savedUsers = localStorage.getItem("users");
-  const passwordEncoding = localStorage.getItem("passwordEncoding");
-
-  if (savedUsers) {
-    let users = JSON.parse(savedUsers);
-
-    if (passwordEncoding !== "base64") {
-      users = users.map((user) => ({
-        ...user,
-        password: encodePassword(user.password)
-      }));
-
-      localStorage.setItem("passwordEncoding", "base64");
-    }
-
-    const adminExists = users.some(
-      (user) => user.email === adminAccount.email
-    );
-
-    if (!adminExists) {
-      users.push(adminAccount);
-    }
-
-    localStorage.setItem("users", JSON.stringify(users));
-
-    return users;
-  }
-
-  localStorage.setItem("users", JSON.stringify([adminAccount]));
-  localStorage.setItem("passwordEncoding", "base64");
-
-  return [adminAccount];
-}
-
-function getInitialCurrentUser() {
-  const savedUser = localStorage.getItem("currentUser");
-  return savedUser ? JSON.parse(savedUser) : null;
-}
-
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    users: getInitialUsers(),
-    currentUser: getInitialCurrentUser(),
+    users: [adminAccount],
+    currentUser: null,
     justLoggedOut: false
   },
   reducers: {
@@ -108,10 +68,7 @@ export function register(userData) {
       role: "user"
     };
 
-    const updatedUsers = [...users, newUser];
-
-    dispatch(setUsers(updatedUsers));
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
+    dispatch(setUsers([...users, newUser]));
 
     return { success: true, message: "Registration successful." };
   };
@@ -138,7 +95,6 @@ export function login(email, password) {
 
     dispatch(setJustLoggedOut(false));
     dispatch(setCurrentUser(safeUser));
-    localStorage.setItem("currentUser", JSON.stringify(safeUser));
 
     return { success: true, user: safeUser };
   };
@@ -148,7 +104,6 @@ export function logout() {
   return (dispatch) => {
     dispatch(setJustLoggedOut(true));
     dispatch(setCurrentUser(null));
-    localStorage.removeItem("currentUser");
   };
 }
 
@@ -167,7 +122,10 @@ export function updateProfile(profileData) {
     );
 
     if (existingUser) {
-      return { success: false, message: "Email is already used by another account." };
+      return {
+        success: false,
+        message: "Email is already used by another account."
+      };
     }
 
     const updatedUser = {
@@ -188,9 +146,6 @@ export function updateProfile(profileData) {
     dispatch(setUsers(updatedUsers));
     dispatch(setCurrentUser(updatedUser));
 
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
-
     return { success: true, message: "Profile updated successfully." };
   };
 }
@@ -210,7 +165,10 @@ export function changePassword(currentPassword, newPassword) {
     }
 
     if (currentPassword === newPassword) {
-      return { success: false, message: "New password must be different from the current password." };
+      return {
+        success: false,
+        message: "New password must be different from the current password."
+      };
     }
 
     const updatedUsers = users.map((user) =>
@@ -220,7 +178,6 @@ export function changePassword(currentPassword, newPassword) {
     );
 
     dispatch(setUsers(updatedUsers));
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
 
     return { success: true, message: "Password updated successfully." };
   };

@@ -1,8 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-const STORAGE_KEY = "reports";
-const DRAFT_KEY = "reportDraft";
-const LAST_SUBMITTED_KEY = "lastSubmittedReportId";
 const MAX_FILE_SIZE = 1 * 1024 * 1024;
 const MAX_FILES = 3;
 
@@ -28,55 +25,13 @@ const initialDraft = {
   }
 };
 
-function getStoredData(key, fallback) {
-  try {
-    const data = localStorage.getItem(key);
-    return data ? JSON.parse(data) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveToStorage(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function getInitialReports() {
-  return getStoredData(STORAGE_KEY, []);
-}
-
-function getInitialDraft() {
-  const storedDraft = getStoredData(DRAFT_KEY, {});
-
+function createInitialDraft() {
   return {
     ...initialDraft,
-    ...storedDraft,
-    location: {
-      ...initialDraft.location,
-      ...storedDraft.location
-    },
-    review: {
-      ...initialDraft.review,
-      ...storedDraft.review
-    }
+    location: { ...initialDraft.location },
+    evidence: [],
+    review: { ...initialDraft.review }
   };
-}
-
-function getInitialLastSubmittedReportId() {
-  const storedId = getStoredData(LAST_SUBMITTED_KEY, null);
-
-  if (storedId) return storedId;
-
-  const reports = getInitialReports();
-
-  return reports.length > 0
-    ? reports[reports.length - 1].id
-    : null;
 }
 
 function createActivity(status, note, adminName) {
@@ -156,14 +111,6 @@ export const submitReport = createAsyncThunk(
         updatedAt: now.toISOString()
       };
 
-      const updatedReports = [...reports, report];
-
-      if (!saveToStorage(STORAGE_KEY, updatedReports)) {
-        return rejectWithValue(
-          "Failed to save the report. Local storage capacity is insufficient."
-        );
-      }
-
       return report;
     } catch {
       return rejectWithValue("An error occurred while submitting the report.");
@@ -174,16 +121,15 @@ export const submitReport = createAsyncThunk(
 const reportSlice = createSlice({
   name: "report",
   initialState: {
-    reports: getInitialReports(),
-    draft: getInitialDraft(),
-    lastSubmittedReportId: getInitialLastSubmittedReportId(),
+    reports: [],
+    draft: createInitialDraft(),
+    lastSubmittedReportId: null,
     error: "",
     submitting: false
   },
   reducers: {
     updateCategory: (state, action) => {
       state.draft.category = action.payload;
-      saveToStorage(DRAFT_KEY, state.draft);
       state.error = "";
     },
 
@@ -192,7 +138,6 @@ const reportSlice = createSlice({
         ...state.draft.location,
         ...action.payload
       };
-      saveToStorage(DRAFT_KEY, state.draft);
       state.error = "";
     },
 
@@ -223,18 +168,7 @@ const reportSlice = createSlice({
         return;
       }
 
-      const updatedEvidence = [...state.draft.evidence, file];
-      const updatedDraft = {
-        ...state.draft,
-        evidence: updatedEvidence
-      };
-
-      if (!saveToStorage(DRAFT_KEY, updatedDraft)) {
-        state.error = "Storage is full. Please remove some evidence files first.";
-        return;
-      }
-
-      state.draft.evidence = updatedEvidence;
+      state.draft.evidence.push(file);
       state.error = "";
     },
 
@@ -242,7 +176,6 @@ const reportSlice = createSlice({
       state.draft.evidence = state.draft.evidence.filter(
         (file) => file.id !== action.payload
       );
-      saveToStorage(DRAFT_KEY, state.draft);
       state.error = "";
     },
 
@@ -251,18 +184,11 @@ const reportSlice = createSlice({
         ...state.draft.review,
         ...action.payload
       };
-      saveToStorage(DRAFT_KEY, state.draft);
       state.error = "";
     },
 
     resetDraft: (state) => {
-      state.draft = {
-        ...initialDraft,
-        location: { ...initialDraft.location },
-        review: { ...initialDraft.review }
-      };
-
-      saveToStorage(DRAFT_KEY, state.draft);
+      state.draft = createInitialDraft();
       state.error = "";
     },
 
@@ -310,8 +236,6 @@ const reportSlice = createSlice({
           adminName
         )
       );
-
-      saveToStorage(STORAGE_KEY, state.reports);
     },
 
     rejectReport: (state, action) => {
@@ -341,8 +265,6 @@ const reportSlice = createSlice({
           adminName
         )
       );
-
-      saveToStorage(STORAGE_KEY, state.reports);
     },
 
     clearReportError: (state) => {
@@ -359,15 +281,7 @@ const reportSlice = createSlice({
         state.submitting = false;
         state.reports.push(action.payload);
         state.lastSubmittedReportId = action.payload.id;
-
-        state.draft = {
-          ...initialDraft,
-          location: { ...initialDraft.location },
-          review: { ...initialDraft.review }
-        };
-
-        saveToStorage(DRAFT_KEY, state.draft);
-        saveToStorage(LAST_SUBMITTED_KEY, state.lastSubmittedReportId);
+        state.draft = createInitialDraft();
         state.error = "";
       })
       .addCase(submitReport.rejected, (state, action) => {
