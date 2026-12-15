@@ -16,9 +16,15 @@ function ProtectedRoute({ allowedRole }) {
   }
 
   if (currentUser.role !== allowedRole) {
+    const redirectPath = {
+      admin: "/admin/escalation-desk",
+      user: "/user/topic",
+      officer: "/officer/officer-assigned-queue"
+    };
+
     return (
       <Navigate
-        to={currentUser.role === "admin" ? "/admin/escalation-desk" : "/user/topic"}
+        to={redirectPath[currentUser.role] || "/"}
         replace
       />
     );

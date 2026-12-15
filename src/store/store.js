@@ -10,7 +10,7 @@ import {
   REGISTER
 } from "redux-persist";
 
-import authReducer from "./slices/authSlice";
+import authReducer, { migrateUsers } from "./slices/authSlice";
 import reportReducer from "./slices/reportSlice";
 import officerReducer, { migrateOfficers } from "./slices/officerSlice";
 import agencyReducer from "./slices/agencySlice";
@@ -97,6 +97,8 @@ async function migrateLegacyData(state) {
   ) {
     migratedState.auth.users = legacyUsers;
   }
+
+  migratedState.auth.users = migrateUsers(migratedState.auth.users);
 
   if (migratedState.auth.currentUser === null && isValidObject(legacyCurrentUser)) {
     const currentUser = { ...legacyCurrentUser };

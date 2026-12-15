@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router";
+import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 import { login } from "../store/slices/authSlice";
 
 function ModalLogin({ isOpen = false, onClose = () => {}, onSwitchToRegister = () => {} }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -16,23 +15,17 @@ function ModalLogin({ isOpen = false, onClose = () => {}, onSwitchToRegister = (
 
   function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
-    const result = dispatch(login(email, password));
+    const result = dispatch(login(email.trim(), password));
 
     if (!result.success) {
       setError(result.message);
       return;
     }
 
-    const target = location.state?.from
-      ? `${location.state.from.pathname}${location.state.from.search}${location.state.from.hash}`
-      : result.user.role === "admin"
-        ? "/"
-        : "/";
-
     onClose();
-
-    navigate(target, { replace: true });
+    navigate("/", { replace: true });
   }
 
   return (

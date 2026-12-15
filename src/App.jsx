@@ -29,6 +29,8 @@ import OfficerAccounts from "./pages/admin/OfficerAccounts";
 import ModerationBanner from "./pages/admin/ModerationBanner";
 import NotificationAdmin from "./pages/admin/NotificationAdmin";
 
+import OfficerAssignedQueue from "./pages/officer/OfficerAssignedQueue";
+
 function App() {
   return (
     <BrowserRouter>
@@ -62,6 +64,10 @@ function App() {
           <Route path="/admin/officer-accounts" element={<OfficerAccounts />} />
           <Route path="/admin/moderation" element={<ModerationBanner />} />
           <Route path="/admin/notification" element={<NotificationAdmin />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRole="officer" />}>
+          <Route path="/officer/officer-assigned-queue" element={<OfficerAssignedQueue />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

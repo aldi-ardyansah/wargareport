@@ -15,10 +15,39 @@ function encodePassword(password) {
   return btoa(unescape(encodeURIComponent(password)));
 }
 
+const officerAccount = {
+  id: 2,
+  name: "Officer",
+  email: "officer@mail.com",
+  phone: "",
+  nik: "",
+  password: "T2ZmaWNlcjEyMyE=",
+  profileImage: "",
+  role: "officer"
+};
+
+const initialUsers = [adminAccount, officerAccount];
+
+export function migrateUsers(users = []) {
+  const migratedUsers = Array.isArray(users) ? [...users] : [];
+
+  initialUsers.forEach((account) => {
+    const existingUser = migratedUsers.find(
+      (user) => user.email?.toLowerCase() === account.email.toLowerCase()
+    );
+
+    if (!existingUser) {
+      migratedUsers.push(account);
+    }
+  });
+
+  return migratedUsers;
+}
+
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    users: [adminAccount],
+    users: initialUsers,
     currentUser: null,
     justLoggedOut: false
   },
@@ -82,7 +111,7 @@ export function login(email, password) {
 
     const user = users.find(
       (account) =>
-        account.email.toLowerCase() === email.toLowerCase() &&
+        account.email.toLowerCase() === email.trim().toLowerCase() &&
         account.password === encodedPassword
     );
 
