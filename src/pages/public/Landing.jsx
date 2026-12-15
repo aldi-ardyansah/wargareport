@@ -12,7 +12,9 @@ function Landing() {
           <p className="max-w-162.5 text-md leading-[1.75] text-(--font-color-gray)">Potholes, dark streetlights, PAM water leaks, or trash piles. Drop photos, track fixes like a food delivery order, and keep authorities accountable.</p>
           <div className="flex flex-wrap items-center gap-3">
             <Link className="flex items-center gap-2 rounded-full border border-(--border-color-green) bg-(--bg-color-green) px-5 py-3 text-sm font-semibold text-(--font-color-white) transition-colors hover:bg-(--bg-color-green-light) hover:text-(--font-color-green) sm:px-6" to="/user/proof">
-              <img src="/icons/i-camera.svg" alt="Icon Camera" />Snap a report<img src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
+              <img className="h-4 w-4 shrink-0" src="/icons/i-camera.svg" alt="Icon Camera" />
+              Snap a report
+              <img className="h-4 w-4 shrink-0" src="/icons/i-arrow-right.svg" alt="Icon Arrow Right" />
             </Link>
             <Link className="rounded-full border border-(--border-color-gray) bg-(--bg-color-white) px-5 py-3 text-sm font-semibold text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)" to="/track">Track a case</Link>
           </div>

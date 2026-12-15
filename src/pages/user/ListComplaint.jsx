@@ -166,7 +166,7 @@ function ListComplaint() {
                             to={`/detail-report/${report.id}`}
                             className="wrap-break-word text-xs font-semibold leading-normal text-(--font-color-black) transition-colors hover:text-(--font-color-green)"
                           >
-                            {report.anonymous ? "Warga Anonim" : report.title}
+                            {report.title}
                           </Link>
                           <span className="wrap-break-word text-xs leading-normal text-(--font-color-gray-light)">
                             {report.location?.address || "-"}

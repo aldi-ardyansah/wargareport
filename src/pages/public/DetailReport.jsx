@@ -34,6 +34,39 @@ function DetailReport() {
       : `${(size / 1024).toFixed(1)} KB`;
   };
 
+  const handleViewImage = (file) => {
+    if (!file?.data) return;
+
+    try {
+      const [metadata, base64] = file.data.split(",");
+      const mimeType = metadata.match(/data:(.*?);base64/)?.[1] || file.type;
+
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let index = 0; index < binary.length; index++) {
+        bytes[index] = binary.charCodeAt(index);
+      }
+
+      const blob = new Blob([bytes], { type: mimeType });
+      const imageUrl = URL.createObjectURL(blob);
+      const newTab = window.open("", "_blank");
+
+      if (!newTab) {
+        URL.revokeObjectURL(imageUrl);
+        alert("Please allow pop-ups to view this image.");
+        return;
+      }
+
+      newTab.opener = null;
+      newTab.location.href = imageUrl;
+
+      setTimeout(() => URL.revokeObjectURL(imageUrl), 60000);
+    } catch {
+      alert("Unable to open this image.");
+    }
+  };
+
   const getStatusStyle = (status) => {
     switch (status?.toLowerCase()) {
       case "submitted":
@@ -198,9 +231,18 @@ function DetailReport() {
                     {evidence.map((file) => (
                       <div key={file.id} className="flex flex-col overflow-hidden rounded-xl border border-(--border-color-gray) bg-(--bg-color-white)">
                         {file.type?.startsWith("image/") ? (
-                          <a className="transition-opacity hover:opacity-80" href={file.data} target="_blank" rel="noreferrer">
-                            <img className="block aspect-[1.8/1] w-full border-b border-(--border-color-gray) object-cover" src={file.data} alt={file.name} />
-                          </a>
+                          <button
+                            type="button"
+                            onClick={() => handleViewImage(file)}
+                            className="block w-full cursor-pointer transition-opacity hover:opacity-80"
+                            aria-label={`View ${file.name} in a new tab`}
+                          >
+                            <img
+                              className="block aspect-[1.8/1] w-full border-b border-(--border-color-gray) object-cover"
+                              src={file.data}
+                              alt={file.name}
+                            />
+                          </button>
                         ) : file.type?.startsWith("video/") ? (
                           <video className="aspect-[1.8/1] w-full border-b border-(--border-color-gray) object-cover" controls src={file.data} />
                         ) : file.type?.startsWith("audio/") ? (

@@ -40,6 +40,45 @@ function getAgencyName(value) {
   return legacyAgencyNames[value] || value || "";
 }
 
+function handleViewEvidence(file) {
+  if (!file?.data && !file?.url) return;
+
+  const fileData = file.data || file.url;
+
+  if (!fileData.startsWith("data:")) {
+    window.open(fileData, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  try {
+    const [metadata, base64] = fileData.split(",");
+    const mimeType = metadata.match(/data:(.*?);base64/)?.[1] || file.type;
+
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let index = 0; index < binary.length; index++) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+
+    const blob = new Blob([bytes], { type: mimeType });
+    const objectUrl = URL.createObjectURL(blob);
+    const newTab = window.open(objectUrl, "_blank");
+
+    if (!newTab) {
+      URL.revokeObjectURL(objectUrl);
+      alert("Please allow pop-ups to view this evidence.");
+      return;
+    }
+
+    newTab.opener = null;
+
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+  } catch {
+    alert("Unable to open this evidence file.");
+  }
+}
+
 function ModalReview({ isOpen, onClose, report }) {
   const dispatch = useDispatch();
   const officers = useSelector(selectOfficers);
@@ -208,12 +247,11 @@ function ModalReview({ isOpen, onClose, report }) {
               {report.evidence?.length > 0 && (
                 <section className="flex flex-col gap-2">
                   {report.evidence.map((file, index) => (
-                    <a
+                    <button
                       key={file.id || index}
-                      href={file.data || file.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between gap-3 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-xs text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
+                      type="button"
+                      onClick={() => handleViewEvidence(file)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) px-3 py-2 text-left text-xs text-(--font-color-black) transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light) hover:text-(--font-color-green)"
                     >
                       <span className="min-w-0 truncate font-['Public_Sans']">
                         {file.name || `Evidence ${index + 1}`}
@@ -221,7 +259,7 @@ function ModalReview({ isOpen, onClose, report }) {
                       <span className="shrink-0 font-['Public_Sans'] text-(--font-color-green)">
                         View ↗
                       </span>
-                    </a>
+                    </button>
                   ))}
                 </section>
               )}
