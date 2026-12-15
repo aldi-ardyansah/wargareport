@@ -1,13 +1,71 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { selectReports } from "../store/slices/reportSlice";
 import { logout } from "../store/slices/authSlice";
+
+const READ_NOTIFICATIONS_KEY = "adminReadNotifications";
+
+function getStoredReadNotifications() {
+  try {
+    const stored = localStorage.getItem(READ_NOTIFICATIONS_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+}
 
 function NavAdmin() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [readNotifications, setReadNotifications] = useState(
+    getStoredReadNotifications
+  );
+
   const { currentUser } = useSelector((state) => state.auth);
+  const reports = useSelector(selectReports);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleNotificationsUpdated = (event) => {
+      setReadNotifications(
+        Array.isArray(event.detail) ? event.detail : []
+      );
+    };
+
+    const handleStorageChange = (event) => {
+      if (event.key === READ_NOTIFICATIONS_KEY) {
+        setReadNotifications(getStoredReadNotifications());
+      }
+    };
+
+    window.addEventListener(
+      "adminNotificationsUpdated",
+      handleNotificationsUpdated
+    );
+
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener(
+        "adminNotificationsUpdated",
+        handleNotificationsUpdated
+      );
+
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
+
+  const notifications = reports.flatMap((report) =>
+    (report.activityHistory || []).map((activity) => ({
+      id: `${report.id}-${activity.id}`
+    }))
+  );
+
+  const unreadCount = notifications.filter(
+    (notification) => !readNotifications.includes(notification.id)
+  ).length;
 
   function handleLogout() {
     dispatch(logout());
@@ -28,10 +86,12 @@ function NavAdmin() {
           <div className="flex w-full items-center justify-between lg:w-auto">
             <Link to="/" className="flex items-center gap-2">
               <img src="/icons/logo.svg" alt="Logo" />
+
               <span className="font-['Fraunces'] text-lg font-bold text-(--font-color-black)">
                 WargaReport
               </span>
             </Link>
+
             <button
               type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -40,7 +100,10 @@ function NavAdmin() {
               <img src="/icons/i-hamburger.svg" alt="Icon Hamburger" />
             </button>
           </div>
-          <div className={`${isMenuOpen ? "flex" : "hidden"} order-2 w-full flex-row flex-wrap items-center justify-center gap-4 lg:order-0 lg:col-start-3 lg:flex lg:w-auto lg:justify-end lg:gap-6`}>
+
+          <div
+            className={`${isMenuOpen ? "flex" : "hidden"} order-2 w-full flex-row flex-wrap items-center justify-center gap-4 lg:order-0 lg:col-start-3 lg:flex lg:w-auto lg:justify-end lg:gap-6`}
+          >
             <Link
               to="/admin/escalation-desk"
               onClick={() => setIsMenuOpen(false)}
@@ -51,13 +114,21 @@ function NavAdmin() {
                 Admin Console
               </div>
             </Link>
+
             <Link
               to="/admin/notification"
               onClick={() => setIsMenuOpen(false)}
-              className="flex items-center justify-center rounded-full border border-transparent p-2 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)"
+              className="relative flex items-center justify-center rounded-full border border-transparent p-2 transition-colors hover:border-(--border-color-green) hover:bg-(--bg-color-green-light)"
             >
               <img src="/icons/i-bell.svg" alt="Icon Notifications" />
+
+              {unreadCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-(--bg-color-white) bg-(--bg-color-green) px-1 font-['IBM_Plex_Mono'] text-[10px] font-semibold text-(--font-color-white)">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
             </Link>
+
             <div className="group relative">
               <button
                 type="button"
@@ -66,25 +137,35 @@ function NavAdmin() {
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-(--border-color-green) bg-(--bg-color-green-light) font-['IBM_Plex_Mono'] text-xs font-semibold text-(--font-color-green)">
                   {initials}
                 </span>
+
                 <span className="flex flex-col items-start">
                   <span className="font-['Public_Sans'] text-xs font-semibold text-(--font-color-black)">
                     {currentUser?.name}
                   </span>
+
                   <span className="font-['Public_Sans'] text-xs text-(--font-color-green)">
                     Admin
                   </span>
                 </span>
-                <img className="hidden sm:block" src="/icons/i-chevron-down.svg" alt="" />
+
+                <img
+                  className="hidden sm:block"
+                  src="/icons/i-chevron-down.svg"
+                  alt=""
+                />
               </button>
+
               <div className="invisible absolute right-0 top-full z-20 mt-2 w-55 rounded-xl border border-(--border-color-gray) bg-(--bg-color-white) opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
                 <div className="flex flex-col gap-1 border-b border-(--border-color-gray) p-4">
                   <span className="font-['Public_Sans'] text-sm font-semibold text-(--font-color-black)">
                     {currentUser?.name}
                   </span>
+
                   <span className="font-['Public_Sans'] text-xs text-(--font-color-green)">
                     Admin
                   </span>
                 </div>
+
                 <Link
                   to="/admin/officer-accounts"
                   onClick={() => setIsMenuOpen(false)}
@@ -93,6 +174,7 @@ function NavAdmin() {
                   <img src="/icons/i-user.svg" alt="" />
                   Officer Accounts
                 </Link>
+
                 <button
                   type="button"
                   onClick={handleLogout}
